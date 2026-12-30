@@ -1,0 +1,2363 @@
+
+
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="向 APP、微信平台、邮箱推送通知：以统一接口协议接入 Telegram、钉钉、飞书、企业微信、Bark、邮件等平台，支持第三方平台注册">
+      
+      
+      
+        <link rel="canonical" href="https://pypush.gcli.cn/04-providers/">
+      
+      
+      
+      
+        <link rel="prev" href="../03-interface/">
+      
+      
+        <link rel="next" href="../05-email/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.8">
+    
+    
+      
+        <title>推送平台 - ipush</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        跳转至
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="./.." title="ipush" class="md-header__button md-logo" aria-label="ipush" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">导航栏</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ipush
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              推送平台
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到跟随系统"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="切换到跟随系统" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">查找</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="查找">
+  <button type="button" class="md-search__button">
+    查找
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/jetsung/pypush" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    jetsung/pypush
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="ipush" class="md-nav__button md-logo" aria-label="ipush" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    ipush
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/jetsung/pypush" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    jetsung/pypush
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  首页
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  架构设计
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  快速开始
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  统一接口
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  推送平台
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  推送平台
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        总览
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dingtalk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        钉钉群机器人 <code>Dingtalk</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feishu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        飞书群机器人 <code>Feishu</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lark-lark" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lark 群机器人 <code>Lark</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bark-bark" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bark <code>Bark</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chanify-chanify" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Chanify <code>Chanify</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wecom" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        企业微信群机器人 <code>WeCom</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pushplus-pushplus" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PushPlus <code>PushPlus</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#showdoc-showdoc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Showdoc <code>Showdoc</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#xizhi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        息知 <code>Xizhi</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#juhe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        聚合云推 <code>Juhe</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#telegram-telegram" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Telegram <code>Telegram</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alertzy-alertzy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Alertzy <code>Alertzy</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notify-notify" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Notify <code>Notify</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ntfy-ntfy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ntfy <code>Ntfy</code>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ntfy Ntfy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        发送选项
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#matrix-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Matrix <code>Matrix</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wxpusher-wxpusher" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        WxPusher <code>WxPusher</code>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="WxPusher WxPusher">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        发送选项
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#webhook-webhook" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Webhook <code>Webhook</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#server-max-scmax" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Server酱 Max <code>SCMax</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  邮件
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-factory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  工厂与第三方平台接入
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API 参考
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  从 0.6.0 迁移
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  本地开发
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        总览
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dingtalk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        钉钉群机器人 <code>Dingtalk</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feishu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        飞书群机器人 <code>Feishu</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lark-lark" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lark 群机器人 <code>Lark</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bark-bark" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bark <code>Bark</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chanify-chanify" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Chanify <code>Chanify</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wecom" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        企业微信群机器人 <code>WeCom</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pushplus-pushplus" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PushPlus <code>PushPlus</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#showdoc-showdoc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Showdoc <code>Showdoc</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#xizhi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        息知 <code>Xizhi</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#juhe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        聚合云推 <code>Juhe</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#telegram-telegram" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Telegram <code>Telegram</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alertzy-alertzy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Alertzy <code>Alertzy</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notify-notify" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Notify <code>Notify</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ntfy-ntfy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ntfy <code>Ntfy</code>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ntfy Ntfy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        发送选项
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#matrix-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Matrix <code>Matrix</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wxpusher-wxpusher" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        WxPusher <code>WxPusher</code>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="WxPusher WxPusher">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        发送选项
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#webhook-webhook" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Webhook <code>Webhook</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#server-max-scmax" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Server酱 Max <code>SCMax</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="_1">推送平台<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>内置 22 个平台：21 个经 HTTP 调用的推送服务，加上 1 个经 SMTP 投递的邮件平台（注册名 <code>email</code>，
+凭据与用法见<a href="../05-email/">邮件</a>）。
+全部平台遵循<a href="../03-interface/">统一接口</a>，用法只在类名、凭据与支持的格式上有所不同。
+本页先汇总差异，再逐个说明接入要点；请求字段仅供排查问题时参考，正常使用无需关心。</p>
+<h2 id="_2">总览<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p><strong>类、注册名与凭据</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">注册名</th>
+<th style="text-align: left;">必填凭据</th>
+<th style="text-align: left;">可选凭据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Dingtalk</code></td>
+<td style="text-align: left;"><code>dingtalk</code></td>
+<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>secret</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Feishu</code></td>
+<td style="text-align: left;"><code>feishu</code></td>
+<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>secret</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Lark</code></td>
+<td style="text-align: left;"><code>lark</code></td>
+<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"><code>secret</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Bark</code></td>
+<td style="text-align: left;"><code>bark</code></td>
+<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Chanify</code></td>
+<td style="text-align: left;"><code>chanify</code></td>
+<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WeCom</code></td>
+<td style="text-align: left;"><code>wecom</code></td>
+<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PushPlus</code></td>
+<td style="text-align: left;"><code>pushplus</code></td>
+<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SCMax</code></td>
+<td style="text-align: left;"><code>scmax</code></td>
+<td style="text-align: left;"><code>sendkey</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Showdoc</code></td>
+<td style="text-align: left;"><code>showdoc</code></td>
+<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Xizhi</code></td>
+<td style="text-align: left;"><code>xizhi</code></td>
+<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Juhe</code></td>
+<td style="text-align: left;"><code>juhe</code></td>
+<td style="text-align: left;"><code>token</code>、<code>service_id</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Telegram</code></td>
+<td style="text-align: left;"><code>telegram</code></td>
+<td style="text-align: left;"><code>token</code>、<code>chat_id</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Alertzy</code></td>
+<td style="text-align: left;"><code>alertzy</code></td>
+<td style="text-align: left;"><code>token</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Notify</code></td>
+<td style="text-align: left;"><code>notify</code></td>
+<td style="text-align: left;"><code>token</code>、<code>user_id</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Ntfy</code></td>
+<td style="text-align: left;"><code>ntfy</code></td>
+<td style="text-align: left;"><code>topic</code></td>
+<td style="text-align: left;"><code>token</code>、<code>username</code>、<code>password</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Matrix</code></td>
+<td style="text-align: left;"><code>matrix</code></td>
+<td style="text-align: left;"><code>token</code>、<code>room_id</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WxPusher</code></td>
+<td style="text-align: left;"><code>wxpusher</code></td>
+<td style="text-align: left;"><code>app_token</code></td>
+<td style="text-align: left;"><code>topic_ids</code>、<code>uids</code>（至少提供其一）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WxPusherSpt</code></td>
+<td style="text-align: left;"><code>wxpusher-spt</code></td>
+<td style="text-align: left;"><code>spt</code></td>
+<td style="text-align: left;"><code>spt_list</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Webhook</code></td>
+<td style="text-align: left;"><code>webhook</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><code>params</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WebhookForm</code></td>
+<td style="text-align: left;"><code>webhook-form</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><code>params</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WebhookGet</code></td>
+<td style="text-align: left;"><code>webhook-get</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><code>params</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>消息格式与标题</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">格式（首项为默认）</th>
+<th style="text-align: left;">标题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Dingtalk</code></td>
+<td style="text-align: left;"><code>text</code>、<code>markdown</code></td>
+<td style="text-align: left;">支持</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Feishu</code></td>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;">不支持</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Lark</code></td>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;">不支持</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Bark</code></td>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;">支持</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Chanify</code></td>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;">不支持</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WeCom</code></td>
+<td style="text-align: left;"><code>text</code>、<code>markdown</code></td>
+<td style="text-align: left;">不支持</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PushPlus</code></td>
+<td style="text-align: left;"><code>html</code>、<code>markdown</code>、<code>text</code>、<code>json</code></td>
+<td style="text-align: left;">支持</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SCMax</code></td>
+<td style="text-align: left;"><code>text</code>、<code>markdown</code></td>
+<td style="text-align: left;">支持</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Showdoc</code></td>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;">支持</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Xizhi</code></td>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;">支持，默认标题为空</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Juhe</code></td>
+<td style="text-align: left;"><code>text</code>、<code>html</code>、<code>markdown</code>、<code>json</code></td>
+<td style="text-align: left;">支持</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Telegram</code></td>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;">不支持</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Alertzy</code></td>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;">支持</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Notify</code></td>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;">支持</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Ntfy</code></td>
+<td style="text-align: left;"><code>text</code>、<code>markdown</code></td>
+<td style="text-align: left;">支持，默认标题为空</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Matrix</code></td>
+<td style="text-align: left;"><code>text</code>、<code>html</code></td>
+<td style="text-align: left;">不支持</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WxPusher</code></td>
+<td style="text-align: left;"><code>text</code>、<code>html</code>、<code>markdown</code></td>
+<td style="text-align: left;">支持，默认标题为空</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WxPusherSpt</code></td>
+<td style="text-align: left;"><code>text</code>、<code>html</code>、<code>markdown</code></td>
+<td style="text-align: left;">支持，默认标题为空</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Webhook</code></td>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;">支持，默认标题为空</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WebhookForm</code></td>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;">支持，默认标题为空</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WebhookGet</code></td>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;">支持，默认标题为空</td>
+</tr>
+</tbody>
+</table>
+<p>“支持”表示未提供 <code>title</code> 时使用默认标题 <code>新消息</code>；不支持的平台会忽略 <code>title</code>，不报错。</p>
+<p><strong>请求契约</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">服务地址</th>
+<th style="text-align: left;">凭据位置</th>
+<th style="text-align: left;">请求字段</th>
+<th style="text-align: left;">成功判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Dingtalk</code></td>
+<td style="text-align: left;"><code>https://oapi.dingtalk.com/robot/send</code></td>
+<td style="text-align: left;">查询参数 <code>access_token</code></td>
+<td style="text-align: left;"><code>msgtype</code>、<code>text</code> 或 <code>markdown</code></td>
+<td style="text-align: left;"><code>errcode</code> 等于 <code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Feishu</code></td>
+<td style="text-align: left;"><code>https://open.feishu.cn/open-apis/bot/v2/hook/{token}</code></td>
+<td style="text-align: left;">路径</td>
+<td style="text-align: left;"><code>msg_type</code>、<code>content.text</code></td>
+<td style="text-align: left;"><code>code</code> 等于 <code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Lark</code></td>
+<td style="text-align: left;"><code>https://open.larksuite.com/open-apis/bot/v2/hook/{token}</code></td>
+<td style="text-align: left;">路径</td>
+<td style="text-align: left;">同飞书</td>
+<td style="text-align: left;"><code>code</code> 等于 <code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Bark</code></td>
+<td style="text-align: left;"><code>https://api.day.app/push</code></td>
+<td style="text-align: left;">请求体 <code>device_key</code></td>
+<td style="text-align: left;"><code>title</code>、<code>body</code></td>
+<td style="text-align: left;"><code>code</code> 等于 <code>200</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Chanify</code></td>
+<td style="text-align: left;"><code>https://api.chanify.net/v1/sender/{token}</code></td>
+<td style="text-align: left;">路径</td>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;">未声明，HTTP 2xx 即成功</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WeCom</code></td>
+<td style="text-align: left;"><code>https://qyapi.weixin.qq.com/cgi-bin/webhook/send</code></td>
+<td style="text-align: left;">查询参数 <code>key</code></td>
+<td style="text-align: left;"><code>msgtype</code>、<code>text</code> 或 <code>markdown</code></td>
+<td style="text-align: left;"><code>errcode</code> 等于 <code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PushPlus</code></td>
+<td style="text-align: left;"><code>https://www.pushplus.plus/send</code></td>
+<td style="text-align: left;">请求体 <code>token</code></td>
+<td style="text-align: left;"><code>title</code>、<code>content</code>、<code>template</code></td>
+<td style="text-align: left;"><code>code</code> 等于 <code>200</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SCMax</code></td>
+<td style="text-align: left;"><code>https://&lt;uid&gt;.max.ft07.com/v1/send</code></td>
+<td style="text-align: left;">请求头 <code>Authorization</code></td>
+<td style="text-align: left;"><code>title</code>、<code>desp</code>、<code>short</code>、<code>tags</code>、<code>noip</code></td>
+<td style="text-align: left;"><code>pushid</code> 非空</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Showdoc</code></td>
+<td style="text-align: left;"><code>https://push.showdoc.com.cn/server/api/push/{token}</code></td>
+<td style="text-align: left;">路径</td>
+<td style="text-align: left;"><code>title</code>、<code>content</code></td>
+<td style="text-align: left;"><code>error_code</code> 等于 <code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Xizhi</code></td>
+<td style="text-align: left;"><code>https://xizhi.qqoq.net/{token}.send</code></td>
+<td style="text-align: left;">路径</td>
+<td style="text-align: left;"><code>title</code>、<code>content</code></td>
+<td style="text-align: left;"><code>code</code> 等于 <code>200</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Juhe</code></td>
+<td style="text-align: left;"><code>https://tui.juhe.cn/api/plus/pushApi</code></td>
+<td style="text-align: left;">表单字段 <code>token</code></td>
+<td style="text-align: left;"><code>service_id</code>、<code>title</code>、<code>content</code>、<code>doc_type</code></td>
+<td style="text-align: left;"><code>code</code> 等于 <code>200</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Telegram</code></td>
+<td style="text-align: left;"><code>https://api.telegram.org/bot{token}/sendMessage</code></td>
+<td style="text-align: left;">路径</td>
+<td style="text-align: left;"><code>chat_id</code>、<code>text</code></td>
+<td style="text-align: left;"><code>ok</code> 为 <code>true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Alertzy</code></td>
+<td style="text-align: left;"><code>https://alertzy.app/send</code></td>
+<td style="text-align: left;">表单字段 <code>accountKey</code></td>
+<td style="text-align: left;"><code>title</code>、<code>message</code></td>
+<td style="text-align: left;"><code>response</code> 等于 <code>"success"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Notify</code></td>
+<td style="text-align: left;"><code>https://notify.dev/api/v1/notify</code></td>
+<td style="text-align: left;">请求头 <code>Authorization</code></td>
+<td style="text-align: left;"><code>user_id</code>、<code>title</code>、<code>body</code></td>
+<td style="text-align: left;"><code>notification_id</code> 非空</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Ntfy</code></td>
+<td style="text-align: left;"><code>https://ntfy.sh/</code></td>
+<td style="text-align: left;">请求头 <code>Authorization</code></td>
+<td style="text-align: left;"><code>topic</code>、<code>message</code>、<code>priority</code></td>
+<td style="text-align: left;"><code>event</code> 等于 <code>"message"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Matrix</code></td>
+<td style="text-align: left;"><code>{base_url}/_matrix/client/v3/rooms/{room_id}/send/m.room.message/{事务 ID}</code></td>
+<td style="text-align: left;">请求头 <code>Authorization</code></td>
+<td style="text-align: left;"><code>msgtype</code>、<code>body</code></td>
+<td style="text-align: left;"><code>event_id</code> 非空</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WxPusher</code></td>
+<td style="text-align: left;"><code>https://wxpusher.zjiecode.com/api/send/message</code></td>
+<td style="text-align: left;">请求体 <code>appToken</code></td>
+<td style="text-align: left;"><code>content</code>、<code>contentType</code>、<code>topicIds</code> 或 <code>uids</code>、<code>verifyPayType</code></td>
+<td style="text-align: left;">顶层与每个目标的 <code>code</code> 等于 <code>1000</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WxPusherSpt</code></td>
+<td style="text-align: left;"><code>https://wxpusher.zjiecode.com/api/send/message/simple-push</code></td>
+<td style="text-align: left;">请求体 <code>spt</code></td>
+<td style="text-align: left;"><code>content</code>、<code>contentType</code>、<code>spt</code>、<code>sptList</code></td>
+<td style="text-align: left;">同 <code>WxPusher</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Webhook</code></td>
+<td style="text-align: left;"><code>{base_url}</code>（调用方给定的完整地址）</td>
+<td style="text-align: left;">请求体</td>
+<td style="text-align: left;">参数映射，默认 <code>title</code>、<code>text</code></td>
+<td style="text-align: left;">未声明，HTTP 2xx 即成功</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WebhookForm</code></td>
+<td style="text-align: left;"><code>{base_url}</code>（调用方给定的完整地址）</td>
+<td style="text-align: left;">请求体</td>
+<td style="text-align: left;">同 <code>Webhook</code></td>
+<td style="text-align: left;">同 <code>Webhook</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WebhookGet</code></td>
+<td style="text-align: left;"><code>{base_url}</code>（调用方给定的完整地址）</td>
+<td style="text-align: left;">查询参数</td>
+<td style="text-align: left;">同 <code>Webhook</code></td>
+<td style="text-align: left;">同 <code>Webhook</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>官网与文档</strong></p>
+<p>各平台的官方网址与文档、教程地址，便于查看接入教程与平台动态：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">类</th>
+<th style="text-align: left;">官方网址</th>
+<th style="text-align: left;">官方文档 / 教程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Dingtalk</code></td>
+<td style="text-align: left;"><a href="https://open.dingtalk.com/">open.dingtalk.com</a></td>
+<td style="text-align: left;"><a href="https://open.dingtalk.com/document/robots/customize-robot-security-settings">自定义机器人安全设置</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Feishu</code></td>
+<td style="text-align: left;"><a href="https://open.feishu.cn/">open.feishu.cn</a></td>
+<td style="text-align: left;"><a href="https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot">自定义机器人使用指南</a>、<a href="https://www.feishu.cn/hc/zh-CN/articles/360024984973">在群组中使用机器人</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Lark</code></td>
+<td style="text-align: left;"><a href="https://open.larksuite.com/">open.larksuite.com</a></td>
+<td style="text-align: left;"><a href="https://open.larksuite.com/document/client-docs/bot-v3/add-custom-bot">自定义机器人使用指南</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Bark</code></td>
+<td style="text-align: left;"><a href="https://bark.day.app/">bark.day.app</a></td>
+<td style="text-align: left;"><a href="https://bark.day.app/">使用文档</a>、<a href="https://day.app/2021/06/barkfaq/">常见问题</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Chanify</code></td>
+<td style="text-align: left;"><a href="https://www.chanify.net/">www.chanify.net</a></td>
+<td style="text-align: left;"><a href="https://github.com/chanify/chanify">安装与 HTTP API</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WeCom</code></td>
+<td style="text-align: left;"><a href="https://developer.work.weixin.qq.com/">developer.work.weixin.qq.com</a></td>
+<td style="text-align: left;"><a href="https://developer.work.weixin.qq.com/document/path/91770">群机器人消息推送配置说明</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PushPlus</code></td>
+<td style="text-align: left;"><a href="https://www.pushplus.plus/">www.pushplus.plus</a></td>
+<td style="text-align: left;"><a href="https://www.pushplus.plus/doc/">文档中心</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SCMax</code></td>
+<td style="text-align: left;"><a href="https://max.ft07.com/">max.ft07.com</a></td>
+<td style="text-align: left;"><a href="https://doc.max.ft07.com/api.md">API 接入总览</a>、<a href="https://doc.max.ft07.com/api/send.md">新版推送接口</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Showdoc</code></td>
+<td style="text-align: left;"><a href="https://www.showdoc.com.cn/">www.showdoc.com.cn</a></td>
+<td style="text-align: left;"><a href="https://www.showdoc.com.cn/push">消息推送</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Xizhi</code></td>
+<td style="text-align: left;"><a href="https://xz.qqoq.net/">xz.qqoq.net</a></td>
+<td style="text-align: left;">官网即文档</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Juhe</code></td>
+<td style="text-align: left;"><a href="https://tui.juhe.cn/">tui.juhe.cn</a></td>
+<td style="text-align: left;"><a href="https://tui.juhe.cn/docs">使用文档</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Telegram</code></td>
+<td style="text-align: left;"><a href="https://telegram.org/">telegram.org</a></td>
+<td style="text-align: left;"><a href="https://core.telegram.org/bots">Bot 开发入门</a>、<a href="https://core.telegram.org/bots/api">Bot API</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Alertzy</code></td>
+<td style="text-align: left;"><a href="https://alertzy.app/">alertzy.app</a></td>
+<td style="text-align: left;">首页的 API 说明、<a href="https://alertzy.app/articles/">文章</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Notify</code></td>
+<td style="text-align: left;"><a href="https://notify.dev/">notify.dev</a></td>
+<td style="text-align: left;"><a href="https://notify.dev/docs/quickstart">快速开始</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Ntfy</code></td>
+<td style="text-align: left;"><a href="https://ntfy.sh/">ntfy.sh</a></td>
+<td style="text-align: left;"><a href="https://docs.ntfy.sh/">docs.ntfy.sh</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Matrix</code></td>
+<td style="text-align: left;"><a href="https://matrix.org/">matrix.org</a></td>
+<td style="text-align: left;"><a href="https://spec.matrix.org/latest/client-server-api/">客户端-服务端 API 规范</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WxPusher</code></td>
+<td style="text-align: left;"><a href="https://wxpusher.zjiecode.com/">wxpusher.zjiecode.com</a></td>
+<td style="text-align: left;"><a href="https://wxpusher.zjiecode.com/docs/">使用文档</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WxPusherSpt</code></td>
+<td style="text-align: left;">同上</td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Webhook</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WebhookForm</code></td>
+<td style="text-align: left;">同上</td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WebhookGet</code></td>
+<td style="text-align: left;">同上</td>
+<td style="text-align: left;">同上</td>
+</tr>
+</tbody>
+</table>
+<p>邮件平台走标准 SMTP，协议标准见<a href="../05-email/">邮件</a>。</p>
+<p>除 <code>Alertzy</code>、<code>Juhe</code> 与 <code>WebhookForm</code> 使用表单编码外，其余平台均使用 JSON 编码。<code>Email</code>、<code>Matrix</code> 与 Webhook 三个平台没有默认服务地址，创建时必须提供 <code>base_url</code>。所有平台都可以用 <code>base_url</code> 把服务地址换成
+自建服务或反向代理，并接受 <code>timeout</code>、<code>proxies</code>、<code>verify</code>、<code>headers</code> 这几个请求选项。</p>
+<h2 id="dingtalk">钉钉群机器人 <code>Dingtalk</code><a class="headerlink" href="#dingtalk" title="Permanent link">&para;</a></h2>
+<ul>
+<li>官方网址：<a href="https://open.dingtalk.com/">https://open.dingtalk.com/</a></li>
+<li>官方文档：<a href="https://open.dingtalk.com/document/robots/customize-robot-security-settings">https://open.dingtalk.com/document/robots/customize-robot-security-settings</a>（自定义机器人安全设置）</li>
+</ul>
+<p>在群设置里添加自定义机器人，
+<code>token</code> 取 Webhook 地址中的 <code>access_token</code>；安全设置选择“加签”时，把密钥作为 <code>secret</code> 提供。</p>
+<ul>
+<li>凭据：<code>token</code>（必填）、<code>secret</code>（可选，加签密钥）</li>
+<li>格式：<code>text</code>（默认）、<code>markdown</code>；支持标题，默认 <code>新消息</code></li>
+<li>请求：<code>POST https://oapi.dingtalk.com/robot/send</code>，<code>token</code> 作为查询参数 <code>access_token</code>；启用加签时查询参数
+  附带毫秒时间戳 <code>timestamp</code> 与 <code>sign</code></li>
+<li>成功判据：响应的 <code>errcode</code> 等于 <code>0</code></li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dingtalk</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">notify</span> <span class="o">=</span> <span class="n">Dingtalk</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">secret</span><span class="o">=</span><span class="s1">'s'</span><span class="p">)</span>  <span class="c1"># 未启用加签时去掉 secret</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'告警'</span><span class="p">)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'**iPush** markdown test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'告警'</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'markdown'</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="feishu">飞书群机器人 <code>Feishu</code><a class="headerlink" href="#feishu" title="Permanent link">&para;</a></h2>
+<ul>
+<li>官方网址：<a href="https://open.feishu.cn/">https://open.feishu.cn/</a></li>
+<li>官方文档：<a href="https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot">https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot</a>（自定义机器人使用指南）</li>
+<li>相关教程：<a href="https://www.feishu.cn/hc/zh-CN/articles/360024984973">https://www.feishu.cn/hc/zh-CN/articles/360024984973</a>（帮助中心：在群组中使用机器人）</li>
+</ul>
+<p>在群设置里添加自定义机器人，<code>token</code> 取
+Webhook 地址末尾的值；开启“签名校验”时，把密钥作为 <code>secret</code> 提供。</p>
+<ul>
+<li>凭据：<code>token</code>（必填）、<code>secret</code>（可选，签名密钥）</li>
+<li>格式：仅 <code>text</code>；不支持标题</li>
+<li>请求：<code>POST https://open.feishu.cn/open-apis/bot/v2/hook/{token}</code>；启用签名时请求体附带秒级时间戳
+  <code>timestamp</code> 与 <code>sign</code></li>
+<li>成功判据：响应的 <code>code</code> 等于 <code>0</code></li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">Feishu</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">notify</span> <span class="o">=</span> <span class="n">Feishu</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">secret</span><span class="o">=</span><span class="s1">'s'</span><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">res</span> <span class="o">=</span> <span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">ok</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="lark-lark">Lark 群机器人 <code>Lark</code><a class="headerlink" href="#lark-lark" title="Permanent link">&para;</a></h2>
+<ul>
+<li>官方网址：<a href="https://open.larksuite.com/">https://open.larksuite.com/</a></li>
+<li>官方文档：<a href="https://open.larksuite.com/document/client-docs/bot-v3/add-custom-bot">https://open.larksuite.com/document/client-docs/bot-v3/add-custom-bot</a>（自定义机器人使用指南）</li>
+</ul>
+<p>声明与请求契约和飞书群机器人相同，
+只是注册名与服务地址不同：<code>POST https://open.larksuite.com/open-apis/bot/v2/hook/{token}</code>。<code>Lark</code> 是 <code>Feishu</code>
+的子类。</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">Lark</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">notify</span> <span class="o">=</span> <span class="n">Lark</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">secret</span><span class="o">=</span><span class="s1">'s'</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">res</span> <span class="o">=</span> <span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">)</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">ok</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="bark-bark">Bark <code>Bark</code><a class="headerlink" href="#bark-bark" title="Permanent link">&para;</a></h2>
+<ul>
+<li>官方网址：<a href="https://bark.day.app/">https://bark.day.app/</a></li>
+<li>官方文档：<a href="https://bark.day.app/">https://bark.day.app/</a>（使用教程与进阶用法）</li>
+<li>相关教程：<a href="https://day.app/2021/06/barkfaq/">https://day.app/2021/06/barkfaq/</a>（常见问题）</li>
+</ul>
+<p>仅支持 iOS；在 App 内注册设备后得到设备密钥，作为 <code>token</code>。</p>
+<ul>
+<li>格式：仅 <code>text</code>；支持标题，默认 <code>新消息</code></li>
+<li>请求：<code>POST https://api.day.app/push</code>，JSON 字段 <code>device_key</code>、<code>title</code>、<code>body</code></li>
+<li>成功判据：响应的 <code>code</code> 等于 <code>200</code></li>
+<li>自建服务：<code>base_url='https://push.example.com'</code> 时请求发往 <code>https://push.example.com/push</code></li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bark</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">notify</span> <span class="o">=</span> <span class="n">Bark</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># 自建服务</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">self_hosted</span> <span class="o">=</span> <span class="n">Bark</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">base_url</span><span class="o">=</span><span class="s1">'https://push.example.com'</span><span class="p">)</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">self_hosted</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="chanify-chanify">Chanify <code>Chanify</code><a class="headerlink" href="#chanify-chanify" title="Permanent link">&para;</a></h2>
+<ul>
+<li>官方网址：<a href="https://www.chanify.net/">https://www.chanify.net/</a></li>
+<li>官方文档：<a href="https://github.com/chanify/chanify">https://github.com/chanify/chanify</a>（README 中的安装与 HTTP API 说明）</li>
+</ul>
+<p>仅支持 iOS；<code>token</code> 为 App 中生成的发送令牌。</p>
+<ul>
+<li>格式：仅 <code>text</code>；不支持标题</li>
+<li>请求：<code>POST https://api.chanify.net/v1/sender/{token}</code>，JSON 字段 <code>text</code></li>
+<li>成功判据：未声明，HTTP 2xx 即成功</li>
+<li>自建服务：<code>base_url='https://chanify.example.com'</code> 时请求发往 <code>https://chanify.example.com/v1/sender/{token}</code></li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chanify</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">notify</span> <span class="o">=</span> <span class="n">Chanify</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">)</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="c1"># 自建服务</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">Chanify</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">base_url</span><span class="o">=</span><span class="s1">'https://chanify.example.com'</span><span class="p">)</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="wecom">企业微信群机器人 <code>WeCom</code><a class="headerlink" href="#wecom" title="Permanent link">&para;</a></h2>
+<ul>
+<li>官方网址：<a href="https://developer.work.weixin.qq.com/">https://developer.work.weixin.qq.com/</a></li>
+<li>官方文档：<a href="https://developer.work.weixin.qq.com/document/path/91770">https://developer.work.weixin.qq.com/document/path/91770</a>（群机器人的消息推送配置说明）</li>
+</ul>
+<p>在群设置里添加群机器人，<code>token</code> 取 Webhook
+地址中的 <code>key</code>。</p>
+<ul>
+<li>格式：<code>text</code>（默认）、<code>markdown</code>；不支持标题</li>
+<li>请求：<code>POST https://qyapi.weixin.qq.com/cgi-bin/webhook/send</code>，<code>token</code> 作为查询参数 <code>key</code>；JSON 字段
+  <code>msgtype</code> 与 <code>text.content</code>（或 <code>markdown.content</code>）</li>
+<li>成功判据：响应的 <code>errcode</code> 等于 <code>0</code></li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">WeCom</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">notify</span> <span class="o">=</span> <span class="n">WeCom</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">)</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">)</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'**iPush** markdown test'</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'markdown'</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="pushplus-pushplus">PushPlus <code>PushPlus</code><a class="headerlink" href="#pushplus-pushplus" title="Permanent link">&para;</a></h2>
+<ul>
+<li>官方网址：<a href="https://www.pushplus.plus/">https://www.pushplus.plus/</a></li>
+<li>官方文档：<a href="https://www.pushplus.plus/doc/">https://www.pushplus.plus/doc/</a>（文档中心）</li>
+</ul>
+<p>登录官网后获取 <code>token</code>。</p>
+<ul>
+<li>格式：<code>html</code>（默认）、<code>markdown</code>、<code>text</code>、<code>json</code>；支持标题，默认 <code>新消息</code></li>
+<li>请求：<code>POST https://www.pushplus.plus/send</code>，JSON 字段 <code>token</code>、<code>title</code>、<code>content</code>、<code>template</code>
+  （<code>text</code> 写作 <code>txt</code>）</li>
+<li>成功判据：响应的 <code>code</code> 等于 <code>200</code></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">默认格式是 html</p>
+<p>PushPlus 默认按 <code>html</code> 渲染，消息里的尖括号会被当作标签。发送纯文本请显式写 <code>format='text'</code>。</p>
+</div>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">PushPlus</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">notify</span> <span class="o">=</span> <span class="n">PushPlus</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'&lt;b&gt;iPush&lt;/b&gt; html test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">)</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush text test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'text'</span><span class="p">)</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'**iPush** markdown test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'markdown'</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="showdoc-showdoc">Showdoc <code>Showdoc</code><a class="headerlink" href="#showdoc-showdoc" title="Permanent link">&para;</a></h2>
+<ul>
+<li>官方网址：<a href="https://www.showdoc.com.cn/">https://www.showdoc.com.cn/</a></li>
+<li>官方文档：<a href="https://www.showdoc.com.cn/push">https://www.showdoc.com.cn/push</a>（消息推送）</li>
+</ul>
+<p>在 Showdoc 的推送设置里获取 <code>token</code>。</p>
+<ul>
+<li>格式：仅 <code>text</code>；支持标题，默认 <code>新消息</code></li>
+<li>请求：<code>POST https://push.showdoc.com.cn/server/api/push/{token}</code>，JSON 字段 <code>title</code>、<code>content</code></li>
+<li>成功判据：响应的 <code>error_code</code> 等于 <code>0</code></li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">Showdoc</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">notify</span> <span class="o">=</span> <span class="n">Showdoc</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">)</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="xizhi">息知 <code>Xizhi</code><a class="headerlink" href="#xizhi" title="Permanent link">&para;</a></h2>
+<ul>
+<li>官方网址：<a href="https://xz.qqoq.net/">https://xz.qqoq.net/</a></li>
+<li>官方文档：官网即文档，使用说明见 <a href="https://xz.qqoq.net/">https://xz.qqoq.net/</a></li>
+</ul>
+<p>在官网创建渠道后获取 <code>token</code>。</p>
+<ul>
+<li>格式：仅 <code>text</code>；支持标题，默认标题为空</li>
+<li>请求：<code>POST https://xizhi.qqoq.net/{token}.send</code>，JSON 字段 <code>title</code>、<code>content</code></li>
+<li>成功判据：响应的 <code>code</code> 等于 <code>200</code></li>
+</ul>
+<p>未提供 <code>title</code> 时，消息作为标题发送、内容为空；需要“标题 + 正文”的效果时请显式传 <code>title</code>。</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">Xizhi</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">notify</span> <span class="o">=</span> <span class="n">Xizhi</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">)</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'只有一行, 作为标题显示'</span><span class="p">)</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'正文内容'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="juhe">聚合云推 <code>Juhe</code><a class="headerlink" href="#juhe" title="Permanent link">&para;</a></h2>
+<ul>
+<li>官方网址：<a href="https://tui.juhe.cn/">https://tui.juhe.cn/</a></li>
+<li>官方文档：<a href="https://tui.juhe.cn/docs">https://tui.juhe.cn/docs</a>（使用文档）</li>
+</ul>
+<p><code>token</code> 在聚合云推的账号信息中，<code>service_id</code> 对应一个推送场景。
+聚合云推把消息转发到邮箱、微信公众号、钉钉机器人、WebHook、企业微信、Bark 等渠道。</p>
+<ul>
+<li>格式：<code>text</code>（默认）、<code>html</code>、<code>markdown</code>、<code>json</code>；支持标题，默认 <code>新消息</code></li>
+<li>请求：<code>POST https://tui.juhe.cn/api/plus/pushApi</code>，<strong>表单编码</strong>，字段 <code>token</code>、<code>service_id</code>、<code>title</code>、
+  <code>content</code>、<code>doc_type</code>（<code>text</code> 写作 <code>txt</code>）</li>
+<li>成功判据：响应的 <code>code</code> 等于 <code>200</code></li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">Juhe</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">notify</span> <span class="o">=</span> <span class="n">Juhe</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">service_id</span><span class="o">=</span><span class="s1">'sid'</span><span class="p">)</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">)</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'**iPush** markdown test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'markdown'</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="telegram-telegram">Telegram <code>Telegram</code><a class="headerlink" href="#telegram-telegram" title="Permanent link">&para;</a></h2>
+<ul>
+<li>官方网址：<a href="https://telegram.org/">https://telegram.org/</a></li>
+<li>官方文档：<a href="https://core.telegram.org/bots/api">https://core.telegram.org/bots/api</a>（Bot API，发送消息见 <code>sendMessage</code>）</li>
+<li>相关教程：<a href="https://core.telegram.org/bots">https://core.telegram.org/bots</a>（Bot 开发入门）</li>
+</ul>
+<p>通过 <a href="https://t.me/BotFather">@BotFather</a> 创建 Bot 获得
+<code>token</code>；把 Bot 加入群组或频道后获取 <code>chat_id</code>（可以临时把 <a href="https://t.me/getmyid_bot">@getmyid_bot</a> 加入群组
+读取，之后移除）。</p>
+<ul>
+<li>凭据：<code>token</code>、<code>chat_id</code>（均必填）。凭据名是 <code>chat_id</code>，写成 <code>chatid</code> 会在创建实例时抛出 <code>TypeError</code></li>
+<li>格式：仅 <code>text</code>；不支持标题</li>
+<li>请求：<code>POST https://api.telegram.org/bot{token}/sendMessage</code>，JSON 字段 <code>chat_id</code>、<code>text</code></li>
+<li>成功判据：响应的 <code>ok</code> 为 <code>true</code></li>
+<li>自建反代：<code>base_url='https://tg.example.com'</code> 时请求发往 <code>https://tg.example.com/bot{token}/sendMessage</code></li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">Telegram</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">notify</span> <span class="o">=</span> <span class="n">Telegram</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">chat_id</span><span class="o">=</span><span class="s1">'c'</span><span class="p">)</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">)</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="c1"># 自建反向代理</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="n">proxied</span> <span class="o">=</span> <span class="n">Telegram</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">chat_id</span><span class="o">=</span><span class="s1">'c'</span><span class="p">,</span> <span class="n">base_url</span><span class="o">=</span><span class="s1">'https://tg.example.com'</span><span class="p">)</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="n">proxied</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="alertzy-alertzy">Alertzy <code>Alertzy</code><a class="headerlink" href="#alertzy-alertzy" title="Permanent link">&para;</a></h2>
+<ul>
+<li>官方网址：<a href="https://alertzy.app/">https://alertzy.app/</a></li>
+<li>官方文档：API 说明见官网首页 <a href="https://alertzy.app/">https://alertzy.app/</a>，文章见 <a href="https://alertzy.app/articles/">https://alertzy.app/articles/</a></li>
+</ul>
+<p><code>token</code> 为 Alertzy 账号的 Account Key。</p>
+<ul>
+<li>格式：仅 <code>text</code>；支持标题，默认 <code>新消息</code></li>
+<li>请求：<code>POST https://alertzy.app/send</code>，<strong>表单编码</strong>，字段 <code>accountKey</code>、<code>title</code>、<code>message</code></li>
+<li>成功判据：响应的 <code>response</code> 等于 <code>"success"</code></li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">Alertzy</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">notify</span> <span class="o">=</span> <span class="n">Alertzy</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">)</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="notify-notify">Notify <code>Notify</code><a class="headerlink" href="#notify-notify" title="Permanent link">&para;</a></h2>
+<ul>
+<li>官方网址：<a href="https://notify.dev/">https://notify.dev/</a></li>
+<li>官方文档：<a href="https://notify.dev/docs/quickstart">https://notify.dev/docs/quickstart</a>（快速开始）</li>
+</ul>
+<p><code>token</code> 为 API Key，<code>user_id</code> 为用户 ID。首次使用按官网引导完成
+设备配对：安装手机 App，复制设备 ID（<code>Settings -&gt; Device ID</code>），填入 <a href="https://notify.dev/playground">Playground</a>
+生成二维码，再用 App 扫描。</p>
+<ul>
+<li>凭据：<code>token</code>、<code>user_id</code>（均必填）</li>
+<li>格式：仅 <code>text</code>；支持标题，默认 <code>新消息</code></li>
+<li>请求：<code>POST https://notify.dev/api/v1/notify</code>；<code>token</code> 放在请求头 <code>Authorization</code>，不出现在请求体中；
+  JSON 字段 <code>user_id</code>、<code>title</code>、<code>body</code></li>
+<li>成功判据：响应的 <code>notification_id</code> 非空</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">Notify</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">notify</span> <span class="o">=</span> <span class="n">Notify</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s1">'u'</span><span class="p">)</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">res</span> <span class="o">=</span> <span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">)</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">ok</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>  <span class="c1"># True {'notification_id': ...}</span>
+</span></code></pre></div>
+<h2 id="ntfy-ntfy">ntfy <code>Ntfy</code><a class="headerlink" href="#ntfy-ntfy" title="Permanent link">&para;</a></h2>
+<ul>
+<li>官方网址：<a href="https://ntfy.sh/">https://ntfy.sh/</a></li>
+<li>官方文档：<a href="https://docs.ntfy.sh/">https://docs.ntfy.sh/</a> · <a href="https://docs.ntfy.sh/install/">https://docs.ntfy.sh/install/</a>（自建服务器）</li>
+</ul>
+<p>开源的发布/订阅推送服务，既可以用公共服务器 <code>ntfy.sh</code>，
+也可以<a href="https://docs.ntfy.sh/install/">自建</a>。在手机 App 或网页端订阅一个主题后，向该主题发布消息即可收到通知。</p>
+<ul>
+<li>凭据：<code>topic</code>（必填，主题名，只允许字母、数字、下划线与连字符，最长 64 个字符）。认证有三种情形：<ul>
+<li>都不提供：用于公共服务器上的公开主题；</li>
+<li><code>token</code>：访问令牌，以 <code>Authorization: Bearer</code> 发送；</li>
+<li><code>username</code> 与 <code>password</code>：成对提供，以 Basic 认证发送；同时提供 <code>token</code> 时以 <code>token</code> 为准。</li>
+</ul>
+</li>
+<li>格式：<code>text</code>（默认）、<code>markdown</code>；支持标题，默认标题为空，未提供 <code>title</code> 时显示主题短地址</li>
+<li>请求：<code>POST https://ntfy.sh/</code>，JSON 字段 <code>topic</code>、<code>message</code>、<code>priority</code>，以及按需附带的 <code>title</code>、<code>markdown</code> 等</li>
+<li>成功判据：响应的 <code>event</code> 等于 <code>"message"</code></li>
+<li>自建服务器：<code>base_url</code> 指定服务器根地址，例如 <code>https://ntfy.example.com</code></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title"><code>base_url</code> 只填服务器根地址</p>
+<p>ntfy 的主题地址形如 <code>https://ntfy.example.com/mytopic</code>，但 <code>base_url</code> 里不要带主题路径：服务器只接受发往根地址
+的 JSON 发布请求，主题由 <code>topic=</code> 单独提供。</p>
+</div>
+<p>主题名在公共服务器上等同于密码（知道主题名的人都能订阅），不要把它写进日志；认证信息只经请求头发送，
+不会进入请求体或地址。</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ntfy</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># 公共服务器上的公开主题</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="n">notify</span> <span class="o">=</span> <span class="n">Ntfy</span><span class="p">(</span><span class="n">topic</span><span class="o">=</span><span class="s1">'mytopic'</span><span class="p">)</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">)</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'**iPush** markdown test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'markdown'</span><span class="p">)</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="c1"># 自建服务器 + 访问令牌</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="n">self_hosted</span> <span class="o">=</span> <span class="n">Ntfy</span><span class="p">(</span><span class="n">topic</span><span class="o">=</span><span class="s1">'mytopic'</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">base_url</span><span class="o">=</span><span class="s1">'https://ntfy.example.com'</span><span class="p">)</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="n">self_hosted</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">)</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="c1"># 自建服务器 + 用户名与密码</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="n">Ntfy</span><span class="p">(</span>
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>    <span class="n">topic</span><span class="o">=</span><span class="s1">'mytopic'</span><span class="p">,</span>
+</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>    <span class="n">username</span><span class="o">=</span><span class="s1">'u'</span><span class="p">,</span>
+</span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>    <span class="n">password</span><span class="o">=</span><span class="s1">'p'</span><span class="p">,</span>
+</span><span id="__span-13-17"><a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>    <span class="n">base_url</span><span class="o">=</span><span class="s1">'https://ntfy.example.com'</span><span class="p">,</span>
+</span><span id="__span-13-18"><a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a><span class="p">)</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="_3">发送选项<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p><code>ntfy</code> 与 WxPusher 声明了特有选项，WxPusher 的选项见本页末尾的 WxPusher 小节。选项在 <code>send()</code> 中以关键字参数提供，未提供的选项不会进入请求体：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">选项</th>
+<th style="text-align: left;">取值</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>priority</code></td>
+<td style="text-align: left;">1–5 的整数，默认 3</td>
+<td style="text-align: left;"><code>1</code> 最低、<code>3</code> 默认、<code>5</code> 最高；高优先级会弹出横幅并长时间震动。取值必须是整数，<code>'4'</code> 这样的字符串会被拒绝</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tags</code></td>
+<td style="text-align: left;">以逗号分隔的字符串或字符串列表</td>
+<td style="text-align: left;">标签，部分标签会显示为表情，例如 <code>warning</code>、<code>skull</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>click</code></td>
+<td style="text-align: left;">URL</td>
+<td style="text-align: left;">点击通知时打开的地址</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>icon</code></td>
+<td style="text-align: left;">URL</td>
+<td style="text-align: left;">通知图标</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>attach</code></td>
+<td style="text-align: left;">URL</td>
+<td style="text-align: left;">附件的地址</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>filename</code></td>
+<td style="text-align: left;">字符串</td>
+<td style="text-align: left;">附件的文件名，与 <code>attach</code> 搭配使用</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>delay</code></td>
+<td style="text-align: left;">字符串</td>
+<td style="text-align: left;">延迟投递，例如 <code>30min</code>、<code>9am</code>，写法见<a href="https://docs.ntfy.sh/publish/#scheduled-delivery">定时投递</a></td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ntfy</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">notify</span> <span class="o">=</span> <span class="n">Ntfy</span><span class="p">(</span><span class="n">topic</span><span class="o">=</span><span class="s1">'mytopic'</span><span class="p">)</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'磁盘使用率超过 90%'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'告警'</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="s1">'warning,skull'</span><span class="p">)</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'详情见监控面板'</span><span class="p">,</span> <span class="n">click</span><span class="o">=</span><span class="s1">'https://example.com/dashboard'</span><span class="p">)</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'截图见附件'</span><span class="p">,</span> <span class="n">attach</span><span class="o">=</span><span class="s1">'https://example.com/a.jpg'</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="s1">'a.jpg'</span><span class="p">)</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'30 分钟后提醒我'</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="s1">'30min'</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="matrix-matrix">Matrix <code>Matrix</code><a class="headerlink" href="#matrix-matrix" title="Permanent link">&para;</a></h2>
+<ul>
+<li>官方网址：<a href="https://matrix.org/">https://matrix.org/</a></li>
+<li>官方文档：<a href="https://spec.matrix.org/latest/client-server-api/">https://spec.matrix.org/latest/client-server-api/</a>（客户端-服务端 API 规范，发送消息见 “Sending events to a room” 一节）</li>
+</ul>
+<p>Matrix 是开放协议的去中心化聊天网络，没有唯一的服务器：既可以使用公共服务器，也可以自建（Synapse、Conduit、Tuwunel 等）。
+用机器人的访问令牌向房间发送消息。</p>
+<ul>
+<li>凭据：<code>token</code>（必填，访问令牌）、<code>room_id</code>（必填，以 <code>!</code> 开头的房间 ID，或以 <code>#</code> 开头的房间别名）</li>
+<li>服务器地址：<code>base_url</code> <strong>必填</strong>，Matrix 没有默认服务器</li>
+<li>格式：<code>text</code>（默认）与 <code>html</code>；不支持标题，传入 <code>title</code> 会被忽略</li>
+<li>请求：<code>PUT {base_url}/_matrix/client/v3/rooms/{room_id}/send/m.room.message/{事务 ID}</code>，请求头
+  <code>Authorization: Bearer &lt;token&gt;</code>；纯文本发送 <code>msgtype</code> 与 <code>body</code>，HTML 另带 <code>format</code> 与 <code>formatted_body</code>，
+  其中 <code>body</code> 是去掉标签后的纯文本，供不支持富文本的客户端显示</li>
+<li>成功判据：响应含 <code>event_id</code></li>
+</ul>
+<p>每次 <code>send()</code> 都生成一个新的事务 ID，所以调用方自己重试时会发出一条新消息，不会被服务器去重掉。</p>
+<div class="admonition note">
+<p class="admonition-title">访问令牌怎么来</p>
+<p>在客户端登录后于账号设置中创建，或调用登录接口：<code>POST {base_url}/_matrix/client/v3/login</code>，请求体为
+<code>{"type": "m.login.password", "identifier": {"type": "m.id.user", "user": "机器人用户名"}, "password": "密码"}</code>，
+响应中的 <code>access_token</code> 就是令牌。令牌等同于账号凭据，不要写进日志。</p>
+</div>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="c1"># 自建服务器: base_url 必填</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="n">notify</span> <span class="o">=</span> <span class="n">Matrix</span><span class="p">(</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    <span class="n">base_url</span><span class="o">=</span><span class="s1">'https://chat.example.com'</span><span class="p">,</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    <span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    <span class="n">room_id</span><span class="o">=</span><span class="s1">'!room:chat.example.com'</span><span class="p">,</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="p">)</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">)</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'&lt;b&gt;iPush&lt;/b&gt; html test'</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'html'</span><span class="p">)</span>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="c1"># 房间别名也可以</span>
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="n">alias</span> <span class="o">=</span> <span class="n">Matrix</span><span class="p">(</span>
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>    <span class="n">base_url</span><span class="o">=</span><span class="s1">'https://chat.example.com'</span><span class="p">,</span>
+</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>    <span class="n">token</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span>
+</span><span id="__span-15-16"><a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a>    <span class="n">room_id</span><span class="o">=</span><span class="s1">'#work:chat.example.com'</span><span class="p">,</span>
+</span><span id="__span-15-17"><a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a><span class="p">)</span>
+</span><span id="__span-15-18"><a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a><span class="n">alias</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="wxpusher-wxpusher">WxPusher <code>WxPusher</code><a class="headerlink" href="#wxpusher-wxpusher" title="Permanent link">&para;</a></h2>
+<ul>
+<li>官方网址：<a href="https://wxpusher.zjiecode.com/">https://wxpusher.zjiecode.com/</a></li>
+<li>官方文档：<a href="https://wxpusher.zjiecode.com/docs/">https://wxpusher.zjiecode.com/docs/</a></li>
+</ul>
+<p>通过微信接收消息的推送服务。它有两套接口，对应两个注册名，按发送对象选择：</p>
+<ul>
+<li><code>WxPusher</code>（注册名 <code>wxpusher</code>）：标准推送。用应用的 appToken 给订阅了主题或应用的用户发送，适合群发。</li>
+<li>
+<p><code>WxPusherSpt</code>（注册名 <code>wxpusher-spt</code>）：极简推送（SPT）。用一个 <code>SPT_</code> 开头的令牌直接发给自己，不必创建应用、
+  主题与订阅，个人脚本与服务器告警用它最省事。</p>
+</li>
+<li>
+<p>凭据：</p>
+<ul>
+<li>标准推送：<code>app_token</code>（必填，应用的 appToken，<code>AT_</code> 开头）。收件人 <code>topic_ids</code>（主题 ID）与 <code>uids</code>
+    （用户 UID）都是可选的，但至少提供其一；两者都提供时一并发送</li>
+<li>极简推送：<code>spt</code>（必填，<code>SPT_</code> 开头的令牌）。<code>spt_list</code> 可选，用于给多个账号发送，与 <code>spt</code> 合并后最多 10 个</li>
+</ul>
+</li>
+<li>格式：<code>text</code>（默认）、<code>html</code>（只写 <code>body</code> 内部的内容）、<code>markdown</code></li>
+<li>请求：标准推送 <code>POST https://wxpusher.zjiecode.com/api/send/message</code>，极简推送
+    <code>POST https://wxpusher.zjiecode.com/api/send/message/simple-push</code>；凭据只出现在 JSON 请求体中</li>
+<li>成功判据：响应顶层与每个目标的 <code>code</code> 都等于 <code>1000</code></li>
+</ul>
+<p><code>topic_ids</code>、<code>uids</code> 与 <code>spt_list</code> 都接受以逗号分隔的字符串或列表，可以直接使用配置文件里的值；<code>topic_ids</code> 的
+每一项必须是整数。</p>
+<p>WxPusher 没有标题字段：<code>title</code> 作为消息摘要 <code>summary</code> 发送，显示在通知栏里，超过 100 个字符时截断；
+不提供 <code>title</code> 时不发送摘要，由服务器截取正文开头。</p>
+<div class="admonition note">
+<p class="admonition-title"><code>ok</code> 为真只表示任务已受理</p>
+<p>响应顶层的 <code>code</code> 等于 <code>1000</code> 表示发送任务已创建，不代表消息已经送达微信。某个目标被拒绝时，顶层的
+<code>code</code> 仍可能是 <code>1000</code>，所以 ipush 会逐个检查每个目标的 <code>code</code>，全部通过才返回 <code>ok=True</code>。每个目标的
+受理详情（含 <code>messageContentId</code>）保留在 <code>res.data['data']</code> 中。官方已经停用发送状态查询，无法进一步
+确认送达。</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">凭据等同于账号</p>
+<p>appToken 能给该应用的所有用户发消息，SPT 能直接给对应的账号发消息。不要把它们写进日志、公开仓库或
+截图。发送接口限流约为每 10 秒 20 次调用，ipush 不做重试。</p>
+</div>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">WxPusher</span><span class="p">,</span> <span class="n">WxPusherSpt</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="c1"># 标准推送: 按主题群发, 或按 UID 发给指定用户</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="n">pusher</span> <span class="o">=</span> <span class="n">WxPusher</span><span class="p">(</span><span class="n">app_token</span><span class="o">=</span><span class="s1">'AT_xxx'</span><span class="p">,</span> <span class="n">topic_ids</span><span class="o">=</span><span class="s1">'123, 456'</span><span class="p">)</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="n">pusher</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">)</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="n">pusher</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'&lt;b&gt;iPush&lt;/b&gt; html test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'html'</span><span class="p">)</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="n">pusher</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'**iPush** markdown test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'markdown'</span><span class="p">)</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="c1"># 主题与 UID 可以同时提供; 也可以只用 UID</span>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="n">WxPusher</span><span class="p">(</span><span class="n">app_token</span><span class="o">=</span><span class="s1">'AT_xxx'</span><span class="p">,</span> <span class="n">topic_ids</span><span class="o">=</span><span class="mi">123</span><span class="p">,</span> <span class="n">uids</span><span class="o">=</span><span class="p">[</span><span class="s1">'UID_xxx'</span><span class="p">])</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">)</span>
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a><span class="c1"># 极简推送: 给自己发消息</span>
+</span><span id="__span-16-13"><a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a><span class="n">WxPusherSpt</span><span class="p">(</span><span class="n">spt</span><span class="o">=</span><span class="s1">'SPT_xxx'</span><span class="p">)</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="_4">发送选项<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>选项在 <code>send()</code> 中以关键字参数提供：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">选项</th>
+<th style="text-align: left;">取值</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>url</code></td>
+<td style="text-align: left;">URL，默认不发送</td>
+<td style="text-align: left;">点击通知时打开的原文地址，最长 1000 个字符</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>verify_pay_type</code></td>
+<td style="text-align: left;"><code>0</code>、<code>1</code>、<code>2</code>，默认 <code>0</code></td>
+<td style="text-align: left;">仅标准推送：<code>0</code> 不验证付费，<code>1</code> 只发给付费用户，<code>2</code> 只发给未订阅或已过期的用户</td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">WxPusher</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">pusher</span> <span class="o">=</span> <span class="n">WxPusher</span><span class="p">(</span><span class="n">app_token</span><span class="o">=</span><span class="s1">'AT_xxx'</span><span class="p">,</span> <span class="n">uids</span><span class="o">=</span><span class="s1">'UID_xxx'</span><span class="p">)</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="n">pusher</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'详情见监控面板'</span><span class="p">,</span> <span class="n">url</span><span class="o">=</span><span class="s1">'https://example.com/detail'</span><span class="p">)</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="n">pusher</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'仅付费用户可见'</span><span class="p">,</span> <span class="n">verify_pay_type</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="webhook-webhook">Webhook <code>Webhook</code><a class="headerlink" href="#webhook-webhook" title="Permanent link">&para;</a></h2>
+<ul>
+<li>官方网址：无（通用渠道，不对应具体的平台）</li>
+<li>相关标准：<a href="https://datatracker.ietf.org/doc/html/rfc9110">RFC 9110（HTTP 语义）</a></li>
+</ul>
+<p>向任意 HTTP 地址投递消息的通用渠道。接收 Webhook 的服务各不相同，期望的字段名也不一样，所以除了地址，还可以指定
+发哪些字段。按请求方式分为三个注册名：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">注册名</th>
+<th style="text-align: left;">请求方式</th>
+<th style="text-align: left;">适合的接收端</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Webhook</code>（<code>webhook</code>）</td>
+<td style="text-align: left;">POST，JSON 请求体</td>
+<td style="text-align: left;">接收 JSON 的接口，例如各类机器人与自建服务</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WebhookForm</code>（<code>webhook-form</code>）</td>
+<td style="text-align: left;">POST，表单请求体</td>
+<td style="text-align: left;">只接受表单的接口</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WebhookGet</code>（<code>webhook-get</code>）</td>
+<td style="text-align: left;">GET，参数进查询串</td>
+<td style="text-align: left;">只接受 GET 的接口，例如以 <code>?key=…</code> 的形式调用的服务</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>地址：<code>base_url</code> <strong>必填</strong>，是完整的请求地址，原样使用：不去掉末尾的斜杠，也不拼接路径。GET 方式下地址里
+    已有的查询参数会保留，消息字段以 <code>&amp;</code> 追加</li>
+<li>字段：默认发送 <code>title</code>（标题）与 <code>text</code>（消息）两个字段，标题为空时不发该字段；可选凭据 <code>params</code> 可以整体
+    替换字段</li>
+<li>请求头：用通用配置项 <code>headers</code> 附带认证头等，例如 <code>headers={'Authorization': 'Bearer k'}</code></li>
+<li>成功判据：只看 HTTP 状态，2xx 即成功。接收端返回的 JSON 保留在 <code>res.data</code> 中，业务码由调用方自己判断</li>
+</ul>
+<p><code>params</code> 是一个映射。字符串取值里的 <code>{message}</code>、<code>{title}</code> 与 <code>{message_b64}</code> 在发送时替换，其余内容原样保留；
+非字符串取值（数字、布尔、嵌套结构）原样发送；渲染后为空的字段不发送。<code>{message_b64}</code> 是消息的 URL-safe Base64
+（按 UTF-8 编码，保留填充的 <code>=</code>），由接收端自行解码；标题没有对应的 Base64 占位符。<code>params</code> 必须至少有一个取值
+引用 <code>{message}</code> 或 <code>{message_b64}</code>，否则创建实例时抛出 <code>ProviderConfigError</code>，避免消息因为映射写错而丢失。</p>
+<div class="admonition warning">
+<p class="admonition-title">GET 的地址会带上参数与凭据</p>
+<p>查询串会出现在服务端的访问日志、代理与浏览器历史里；地址里如果带着 <code>key</code> 之类的凭据，也会一并留下。在意时
+改用 POST 方式。另外 GET 的参数值按文本编码，嵌套的结构会被转成字符串，只适合扁平的参数。</p>
+</div>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">Webhook</span><span class="p">,</span> <span class="n">WebhookForm</span><span class="p">,</span> <span class="n">WebhookGet</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="c1"># 默认字段: title 与 text</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="n">Webhook</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s1">'https://example.com/hook'</span><span class="p">)</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">)</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="c1"># 自定义字段: 接收端要求的是 content 而不是 text, 另外还需要 token 与认证头</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="n">Webhook</span><span class="p">(</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>    <span class="n">base_url</span><span class="o">=</span><span class="s1">'https://example.com/hook'</span><span class="p">,</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>    <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s1">'token'</span><span class="p">:</span> <span class="s1">'k'</span><span class="p">,</span> <span class="s1">'title'</span><span class="p">:</span> <span class="s1">'</span><span class="si">{title}</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'content'</span><span class="p">:</span> <span class="s1">'</span><span class="si">{message}</span><span class="s1">'</span><span class="p">},</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>    <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s1">'Authorization'</span><span class="p">:</span> <span class="s1">'Bearer k'</span><span class="p">},</span>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="p">)</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">)</span>
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a><span class="c1"># 以 URL-safe Base64 传送消息: 接收端自行解码, 保留填充的 =</span>
+</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a><span class="n">b64</span> <span class="o">=</span> <span class="n">Webhook</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s1">'https://example.com/hook'</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s1">'data'</span><span class="p">:</span> <span class="s1">'</span><span class="si">{message_b64}</span><span class="s1">'</span><span class="p">})</span>
+</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a><span class="n">b64</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">)</span>
+</span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>
+</span><span id="__span-18-17"><a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a><span class="c1"># 表单方式; 不带标题时只有 text 一个字段</span>
+</span><span id="__span-18-18"><a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a><span class="n">WebhookForm</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s1">'https://example.com/hook'</span><span class="p">)</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">)</span>
+</span><span id="__span-18-19"><a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a>
+</span><span id="__span-18-20"><a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a><span class="c1"># GET 方式: 地址里已有的查询参数保留, 消息字段以 &amp; 追加</span>
+</span><span id="__span-18-21"><a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a><span class="n">WebhookGet</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s1">'https://example.com/hook?key=k'</span><span class="p">)</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">)</span>
+</span><span id="__span-18-22"><a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a>
+</span><span id="__span-18-23"><a id="__codelineno-18-23" name="__codelineno-18-23" href="#__codelineno-18-23"></a><span class="n">res</span> <span class="o">=</span> <span class="n">Webhook</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s1">'https://example.com/hook'</span><span class="p">)</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">)</span>
+</span><span id="__span-18-24"><a id="__codelineno-18-24" name="__codelineno-18-24" href="#__codelineno-18-24"></a><span class="k">if</span> <span class="ow">not</span> <span class="n">res</span><span class="o">.</span><span class="n">ok</span><span class="p">:</span>
+</span><span id="__span-18-25"><a id="__codelineno-18-25" name="__codelineno-18-25" href="#__codelineno-18-25"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>  <span class="c1"># 非 2xx 时查看状态码与原因</span>
+</span></code></pre></div>
+<h2 id="server-max-scmax">Server酱 Max <code>SCMax</code><a class="headerlink" href="#server-max-scmax" title="Permanent link">&para;</a></h2>
+<ul>
+<li>官方网址：<a href="https://max.ft07.com/">https://max.ft07.com/</a></li>
+<li>官方文档：<a href="https://doc.max.ft07.com/api.md">https://doc.max.ft07.com/api.md</a>（API 接入总览）、<a href="https://doc.max.ft07.com/api/send.md">https://doc.max.ft07.com/api/send.md</a>（新版推送接口）</li>
+</ul>
+<p>Server酱 Max（SCMax）是新一代独立 App 推送服务：一次 HTTP 请求即可把通知推送到手机（iOS APNs 与小米、华为、
+荣耀、OPPO、vivo 系统推送通道），消息在 App 本地长期保存。与 Server酱 Turbo（<code>SERVERCHAN_TOKEN</code>）不是同一个
+服务。</p>
+<ul>
+<li>凭据：<code>sendkey</code>（必填，格式 <code>scx-&lt;uid&gt;-&lt;24位base62&gt;</code>）。创建实例时用 <code>^scx-(\d+)-</code> 解析其中的 <code>&lt;uid&gt;</code>，
+  推导专属推送域名 <code>https://&lt;uid&gt;.max.ft07.com</code>；格式非法时抛出 <code>ProviderConfigError</code>。地址由 SendKey 推导，
+  不接受 <code>base_url</code> 覆盖（服务端校验域名归属，不匹配返回 <code>host_mismatch</code>）。</li>
+<li>鉴权：请求头 <code>Authorization: Bearer &lt;sendkey&gt;</code>；SendKey 不进入 URL、请求体、错误信息或日志。</li>
+<li>格式：<code>text</code>（默认）、<code>markdown</code>；<code>desp</code> 由服务端按 GFM 渲染</li>
+<li>选项：<code>short</code>（通知栏摘要，服务端超 200 字自动截断）、<code>tags</code>（<code>|</code> 分隔字符串或列表，服务端去空去重、最多
+  10 个）、<code>noip</code>（在推送记录中隐藏来源 IP）</li>
+<li>成功判据：HTTP 200 且响应 JSON 的 <code>pushid</code> 非空（受理成功，投递链路可在控制台按 <code>pushid</code> 查询）</li>
+<li>限流：账号每分钟 50 条；收到 429 时读取 <code>Retry-After</code>（最多等待 60 秒）重试一次</li>
+<li>排障：每个响应都带 <code>X-Request-ID</code> 响应头，可从 <code>res.response.headers</code> 读取</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ipush</span><span class="w"> </span><span class="kn">import</span> <span class="n">SCMax</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="n">notify</span> <span class="o">=</span> <span class="n">SCMax</span><span class="p">(</span><span class="n">sendkey</span><span class="o">=</span><span class="s1">'scx-13132-abcdefghijklmnopqrstuvwx'</span><span class="p">)</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">)</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="c1"># 通知栏摘要与标签</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'**iPush** markdown test'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'提醒'</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'markdown'</span><span class="p">,</span> <span class="n">short</span><span class="o">=</span><span class="s1">'摘要'</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="s1">'生产|备份'</span><span class="p">)</span>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="c1"># 隐藏推送记录中的来源 IP</span>
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">,</span> <span class="n">noip</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>
+</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="n">res</span> <span class="o">=</span> <span class="n">notify</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s1">'iPush test'</span><span class="p">)</span>
+</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>                                  <span class="c1"># 服务端返回的 JSON (受理成功时含 pushid)</span>
+</span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'X-Request-ID'</span><span class="p">))</span>  <span class="c1"># 排障时提供给服务方</span>
+</span></code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../03-interface/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 统一接口">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                统一接口
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../05-email/" class="md-footer__link md-footer__link--next" aria-label="下一页: 邮件">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                邮件
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; Jetsung Chan
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"已复制","clipboard.copy":"复制","clipboard.error":"Could not copy to clipboard","search.result.more.one":"在该页上还有 1 个符合条件的结果","search.result.more.other":"在该页上还有 # 个符合条件的结果","search.result.none":"没有找到符合条件的结果","search.result.one":"找到 1 个符合条件的结果","search.result.other":"# 个符合条件的结果","search.result.placeholder":"键入以开始搜索","search.result.term.missing":"缺少","select.version":"选择当前版本"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+    
+  </body>
+</html>

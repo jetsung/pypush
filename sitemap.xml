@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url>
+        <loc>https://pypush.gcli.cn/</loc>
+      </url>
+      <url>
+        <loc>https://pypush.gcli.cn/01-architecture/</loc>
+      </url>
+      <url>
+        <loc>https://pypush.gcli.cn/02-getting-started/</loc>
+      </url>
+      <url>
+        <loc>https://pypush.gcli.cn/03-interface/</loc>
+      </url>
+      <url>
+        <loc>https://pypush.gcli.cn/04-providers/</loc>
+      </url>
+      <url>
+        <loc>https://pypush.gcli.cn/05-email/</loc>
+      </url>
+      <url>
+        <loc>https://pypush.gcli.cn/06-factory/</loc>
+      </url>
+      <url>
+        <loc>https://pypush.gcli.cn/07-api/</loc>
+      </url>
+      <url>
+        <loc>https://pypush.gcli.cn/08-migration/</loc>
+      </url>
+      <url>
+        <loc>https://pypush.gcli.cn/09-development/</loc>
+      </url>
+</urlset>
