@@ -178,3 +178,5 @@ cython_debug/
 .env
 .env.*
 env.sh
+
+PLATFORMS.md

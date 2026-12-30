@@ -4,19 +4,17 @@ import pytest
 
 from ipush import Lark
 
+pytestmark = pytest.mark.integration
+
 
 @pytest.fixture
 def access_token():
-    token = os.environ.get('LarkToken')
-    secret = os.environ.get('LarkSecret')
-    return token, secret
+    return os.environ.get('LARK_TOKEN'), os.environ.get('LARK_SECRET')
 
 
-@pytest.mark.skipif(not os.environ.get('LarkToken'), reason='Lark Token not provided')
+@pytest.mark.skipif(not os.environ.get('LARK_TOKEN'), reason='Lark Token not provided')
 def test_lark(access_token, message):
     token, secret = access_token
-    notify = Lark(token, secret)
+    notify = Lark(token=token, secret=secret)
     res = notify.send(message)
-    assert res.status_code == 200
-    json = res.json()
-    assert json['code'] == 0
+    assert res.ok

@@ -1,46 +1,29 @@
-import json
-
-from ..utils.fetch import Fetch
-from ._provider import Provider
+from .._provider import Credential
+from .._provider import Provider
 
 
 class Notify(Provider):
-    """
-    Notify通知
-    """
+    """Notify"""
 
-    def __init__(self, token='', user_id=''):
-        self.token = token
-        self.user_id = user_id
+    name = 'notify'
+    base_url = 'https://notify.dev'
+    path = '/api/v1/notify'
+    credentials = (
+        Credential('token'),
+        Credential('user_id'),
+    )
+    supports_title = True
+    default_title = '新消息'
 
-    def _signature(self):
-        pass
+    def build_headers(self):
+        return {'Authorization': self.token}
 
-    def _geturl(self):
-        """
-        生成请求的 URL
-        """
-        return 'https://notify.dev/api/v1/notify'
-
-    def send(self, message, title=''):
-        """
-        发送通知
-        :param message: 消息内容
-        """
-        req_url = self._geturl()
-
-        headers = {
-            'Content-Type': 'application/json',
-            'Authorization': self.token,
-        }
-        req = Fetch()
-        req.update_headers(headers)
-
-        data = {
+    def build_body(self, message, title, format, options):
+        return {
             'user_id': self.user_id,
-            'title': '新消息' if title == '' else title,
+            'title': title,
             'body': message,
         }
-        data = json.dumps(data, indent=4)
-        req.post(req_url, data=data.encode('utf-8'))
-        return req.response
+
+    def is_success(self, data):
+        return bool(isinstance(data, dict) and data.get('notification_id'))

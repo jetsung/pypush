@@ -1,16 +1,15 @@
 [project]
 name = "ipush"
-version = "0.6.0"
-description = "向 APP、微信平台推送通知。支持 Telegram、钉钉群、飞书群、企业微信群、Lark 群、Bark 等平台。"
+version = "1.0.0"
+description = "向 APP、微信平台、邮箱推送通知。遵循统一接口协议接入 Telegram、钉钉群、飞书群、企业微信群、Lark 群、Bark、邮件（SMTP）等平台，支持第三方平台注册。"
 authors = [
     { name = "Jetsung Chan", email = "jetsungchan@gmail.com" }
 ]
 dependencies = [
     "requests>=2.31.0",
-    "lxml>=5.3.0",
 ]
 readme = "README.md"
-keywords = ["push", "notify", "telegram", "dingtalk", "feishu", "wechat", "lark", "bark", "chanify", "pushdeer", "pushplus", "showdoc", "xizhi"]
+keywords = ["push", "notify", "telegram", "dingtalk", "feishu", "wechat", "lark", "wecom", "bark", "chanify", "pushdeer", "pushplus", "showdoc", "xizhi", "alertzy", "notify", "juhe", "email", "smtp", "mail"]
 requires-python = ">= 3.9"
 license = { text = "Apache-2.0" }
 classifiers = [
@@ -35,10 +34,10 @@ classifiers = [
     'Topic :: Software Development :: Libraries',
 ]
 [project.urls]
-Homepage = "https://git.jetsung.com/idev/pypush"
-Documentation = "https://pypush.skiy.net/"
-Repository = "https://github.com/idevsig/pypush"
-Download = "https://github.com/idevsig/pypush/releases"
+Homepage = "https://git.jetsung.com/jetsung/pypush"
+Documentation = "https://pypush.gcli.cn/"
+Repository = "https://github.com/jetsung/pypush"
+Download = "https://github.com/jetsung/pypush/releases"
 
 [build-system]
 requires = ["hatchling"]
@@ -59,6 +58,9 @@ packages = ["src/ipush"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "integration: 需要真实凭据的联网测试",
+]
 filterwarnings = [
     "error",
 ]

@@ -1,55 +1,21 @@
-import json
-
-from ..utils.fetch import Fetch
-from ._provider import Provider
+from .._provider import Credential
+from .._provider import Provider
 
 
 class WeCom(Provider):
-    """
-    企业微信通知
-    """
+    """企业微信群机器人"""
 
-    def __init__(self, token=''):
-        self.token = token
-        self.msgtype = 'text'
+    name = 'wecom'
+    base_url = 'https://qyapi.weixin.qq.com'
+    path = '/cgi-bin/webhook/send'
+    credentials = (Credential('token'),)
+    formats = ('text', 'markdown')
+    success = ('errcode', 0)
 
-    def _signature(self):
-        pass
+    def build_query(self, options):
+        return {'key': self.token}
 
-    def _geturl(self):
-        """
-        生成请求的 URL
-        :param sign: 签名
-        """
-        return f'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key={self.token}'
-
-    def setmsgtype(self, msgtype):
-        """
-        设置消息类型
-        :param msgtype: 消息类型
-        """
-        self.msgtype = msgtype if msgtype in ['text', 'markdown'] else 'text'
-        return self
-
-    def send(self, message):
-        """
-        发送通知
-        :param message: 消息内容
-        """
-        req_url = self._geturl()
-
-        headers = {
-            'content-type': 'application/json',
-        }
-        req = Fetch()
-        req.update_headers(headers)
-
-        data = {
-            'msgtype': self.msgtype,
-            self.msgtype: {
-                'content': message,
-            },
-        }
-        data = json.dumps(data, indent=4)
-        req.post(req_url, data=data.encode('utf-8'))
-        return req.response
+    def build_body(self, message, title, format, options):
+        if format == 'markdown':
+            return {'msgtype': 'markdown', 'markdown': {'content': message}}
+        return {'msgtype': 'text', 'text': {'content': message}}

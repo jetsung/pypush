@@ -11,33 +11,26 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Install Rye
-        shell: bash
-        env:
-          RYE_INSTALL_OPTION: "--yes"
-          RYE_VERSION: 0.43.0
-        run: |
-          curl -sSf https://rye.astral.sh/get | bash
-          echo "$HOME/.rye/shims" >> $GITHUB_PATH
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
 
       - name: Install dependencies
-        run: |
-          rye sync
-          . .venv/bin/activate
+        run: uv sync
 
       - name: Build Wheel
-        run: |
-          rye build --clean
+        run: uv build
 
       - name: Upload Wheel as Release Asset
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         if: startsWith(github.ref, 'refs/tags/')
         with:
           files: dist/*.*
 
-      - name: Publish package distributions to TestPyPI
+      - name: Publish package distributions to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags')
         with:

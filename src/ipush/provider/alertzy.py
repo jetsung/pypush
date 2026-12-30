@@ -1,37 +1,22 @@
-from ..utils.fetch import Fetch
-from ._provider import Provider
+from .._provider import Credential
+from .._provider import Provider
 
 
 class Alertzy(Provider):
-    """
-    Alertzy通知
-    """
+    """Alertzy（iOS）"""
 
-    def __init__(self, token=''):
-        self.token = token
+    name = 'alertzy'
+    base_url = 'https://alertzy.app'
+    path = '/send'
+    encoding = 'form'
+    credentials = (Credential('token'),)
+    supports_title = True
+    default_title = '新消息'
+    success = ('response', 'success')
 
-    def _signature(self):
-        pass
-
-    def _geturl(self):
-        """
-        生成请求的 URL
-        """
-        return 'https://alertzy.app/send'
-
-    def send(self, message, title=''):
-        """
-        发送通知
-        :param message: 消息内容
-        """
-        req_url = self._geturl()
-
-        req = Fetch()
-
-        data = {
+    def build_body(self, message, title, format, options):
+        return {
             'accountKey': self.token,
-            'title': '新消息' if title == '' else title,
+            'title': title,
             'message': message,
         }
-        req.post(req_url, data)
-        return req.response

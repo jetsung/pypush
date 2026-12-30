@@ -1,58 +1,38 @@
-import json
 import time
 
-from ..utils.fetch import Fetch
+from .._provider import Credential
+from .._provider import Provider
 from ..utils.helper import signature
-from ._provider import Provider
 
 
 class Feishu(Provider):
-    """
-    飞书通知
-    """
+    """飞书群机器人"""
 
-    def __init__(self, token='', secret=''):
-        self.token = token
-        self.secret = secret
+    name = 'feishu'
+    base_url = 'https://open.feishu.cn'
+    path = '/open-apis/bot/v2/hook/{token}'
+    credentials = (
+        Credential('token'),
+        Credential('secret', required=False),
+    )
+    success = ('code', 0)
 
-    def _signature(self):
-        """
-        签名
-        """
+    def build_body(self, message, title, format, options):
+        body = {'msg_type': 'text', 'content': {'text': message}}
+        if self.secret:
+            body.update(self._sign())
+        return body
+
+    def _sign(self):
         timestamp = str(round(time.time()))
-        return (
-            timestamp,
-            '' if self.secret == '' else signature(self.secret, timestamp, 1),
-        )
-
-    def _geturl(self):
-        """
-        生成请求的 URL
-        """
-        return f'https://open.feishu.cn/open-apis/bot/v2/hook/{self.token}'
-
-    def send(self, message):
-        """
-        发送通知
-        :param message: 消息内容
-        """
-        timestamp, sign = self._signature()
-        req_url = self._geturl()
-
-        headers = {
-            'content-type': 'application/json',
-        }
-        req = Fetch()
-        req.update_headers(headers)
-
-        data = {
+        return {
             'timestamp': timestamp,
-            'sign': sign,
-            'msg_type': 'text',
-            'content': {
-                'text': message,
-            },
+            'sign': signature(self.secret, timestamp, 1),
         }
-        data = json.dumps(data, indent=4)
-        req.post(req_url, data=data.encode('utf-8'))
-        return req.response
+
+
+class Lark(Feishu):
+    """Lark 群机器人"""
+
+    name = 'lark'
+    base_url = 'https://open.larksuite.com'

@@ -1,52 +1,24 @@
-import json
-
-from ..utils.fetch import Fetch
-from ._provider import Provider
+from .._provider import Credential
+from .._provider import Provider
 
 
 class PushPlus(Provider):
-    """
-    PushPlus通知
-    """
+    """PushPlus（微信公众号）"""
 
-    def __init__(self, token=''):
-        self.token = token
-        self.template = 'html'
+    name = 'pushplus'
+    base_url = 'https://www.pushplus.plus'
+    path = '/send'
+    credentials = (Credential('token'),)
+    formats = ('html', 'markdown', 'text', 'json')
+    supports_title = True
+    default_title = '新消息'
+    success = ('code', 200)
 
-    def _signature(self):
-        pass
-
-    def _geturl(self):
-        """
-        生成请求的 URL
-        """
-        return 'https://www.pushplus.plus/send'
-
-    def settemplate(self, template):
-        self.template = (
-            template if template in ['html', 'markdown', 'txt', 'json'] else 'html'
-        )
-        return self
-
-    def send(self, message, title=''):
-        """
-        发送通知
-        :param message: 消息内容
-        """
-        req_url = self._geturl()
-
-        headers = {
-            'content-type': 'application/json',
-        }
-        req = Fetch()
-        req.update_headers(headers)
-
-        data = {
+    def build_body(self, message, title, format, options):
+        template = 'txt' if format == 'text' else format
+        return {
             'token': self.token,
-            'title': '新消息' if title == '' else title,
+            'title': title,
             'content': message,
-            'template': self.template,
+            'template': template,
         }
-        data = json.dumps(data, indent=4)
-        req.post(req_url, data=data.encode('utf-8'))
-        return req.response

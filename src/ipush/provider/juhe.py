@@ -1,47 +1,29 @@
-from ..utils.fetch import Fetch
-from ._provider import Provider
+from .._provider import Credential
+from .._provider import Provider
 
 
 class Juhe(Provider):
-    """
-    Juhe通知
-    """
+    """聚合云推"""
 
-    def __init__(self, token='', service_id=''):
-        self.token = token
-        self.service_id = service_id
-        self.doc_type = 'txt'
+    name = 'juhe'
+    base_url = 'https://tui.juhe.cn'
+    path = '/api/plus/pushApi'
+    encoding = 'form'
+    credentials = (
+        Credential('token'),
+        Credential('service_id'),
+    )
+    formats = ('text', 'html', 'markdown', 'json')
+    supports_title = True
+    default_title = '新消息'
+    success = ('code', 200)
 
-    def _signature(self):
-        pass
-
-    def _geturl(self):
-        """
-        生成请求的 URL
-        """
-        return 'https://tui.juhe.cn/api/plus/pushApi'
-
-    def setdoctype(self, doc_type):
-        self.doc_type = (
-            doc_type if doc_type in ['html', 'markdown', 'txt', 'json'] else 'txt'
-        )
-        return self
-
-    def send(self, message, title=''):
-        """
-        发送通知
-        :param message: 消息内容
-        """
-        req_url = self._geturl()
-
-        req = Fetch()
-
-        data = {
+    def build_body(self, message, title, format, options):
+        doc_type = 'txt' if format == 'text' else format
+        return {
             'token': self.token,
             'service_id': self.service_id,
-            'title': '新消息' if title == '' else title,
+            'title': title,
             'content': message,
-            'doc_type': self.doc_type,
+            'doc_type': doc_type,
         }
-        req.post(req_url, data)
-        return req.response

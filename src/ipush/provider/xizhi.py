@@ -1,47 +1,20 @@
-import json
-
-from ..utils.fetch import Fetch
-from ._provider import Provider
+from .._provider import Credential
+from .._provider import Provider
 
 
 class Xizhi(Provider):
-    """
-    Xizhi通知
-    """
+    """息知"""
 
-    def __init__(self, token=''):
-        self.token = token
+    name = 'xizhi'
+    base_url = 'https://xizhi.qqoq.net'
+    path = '/{token}.send'
+    credentials = (Credential('token'),)
+    supports_title = True
+    default_title = ''
+    success = ('code', 200)
 
-    def _signature(self):
-        pass
-
-    def _geturl(self):
-        """
-        生成请求的 URL
-        """
-        return f'https://xizhi.qqoq.net/{self.token}.send'
-
-    def send(self, message, title=''):
-        """
-        发送通知
-        :param message: 消息内容
-        """
-        req_url = self._geturl()
-
-        headers = {
-            'content-type': 'application/json',
-        }
-        req = Fetch()
-        req.update_headers(headers)
-
-        if title == '':
-            title = message
-            message = ''
-
-        data = {
-            'title': title,
-            'content': message,
-        }
-        data = json.dumps(data, indent=4)
-        req.post(req_url, data=data.encode('utf-8'))
-        return req.response
+    def build_body(self, message, title, format, options):
+        if title:
+            return {'title': title, 'content': message}
+        # 息知要求标题非空: 未提供标题时以消息作为标题、内容置空
+        return {'title': message, 'content': ''}

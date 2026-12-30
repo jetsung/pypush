@@ -4,28 +4,27 @@ import pytest
 
 from ipush import WeCom
 
+pytestmark = pytest.mark.integration
+
 
 @pytest.fixture
 def access_token():
-    token = os.environ.get('WeComToken')
-    return token
+    return os.environ.get('WECOM_TOKEN')
 
 
-@pytest.mark.skipif(not os.environ.get('WeComToken'), reason='WeCom Token not provided')
+@pytest.mark.skipif(
+    not os.environ.get('WECOM_TOKEN'), reason='WeCom Token not provided'
+)
 def test_wecom(access_token, message):
-    token = access_token
-    notify = WeCom(token)
+    notify = WeCom(token=access_token)
     res = notify.send(message)
-    assert res.status_code == 200
-    json = res.json()
-    assert json['errcode'] == 0
+    assert res.ok
 
 
-@pytest.mark.skipif(not os.environ.get('WeComToken'), reason='WeCom Token not provided')
+@pytest.mark.skipif(
+    not os.environ.get('WECOM_TOKEN'), reason='WeCom Token not provided'
+)
 def test_wecom_markdown(access_token, markdown_message):
-    token = access_token
-    notify = WeCom(token)
-    res = notify.setmsgtype('markdown').send(markdown_message)
-    assert res.status_code == 200
-    json = res.json()
-    assert json['errcode'] == 0
+    notify = WeCom(token=access_token)
+    res = notify.send(markdown_message, format='markdown')
+    assert res.ok

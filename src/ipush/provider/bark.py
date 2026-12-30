@@ -1,48 +1,21 @@
-import json
-
-from ..utils.fetch import Fetch
-from ._provider import Provider
+from .._provider import Credential
+from .._provider import Provider
 
 
 class Bark(Provider):
-    """
-    Bark通知
-    """
+    """Bark（iOS）"""
 
-    def __init__(self, token=''):
-        self.token = token
-        self.url = 'https://api.day.app'
+    name = 'bark'
+    base_url = 'https://api.day.app'
+    path = '/push'
+    credentials = (Credential('token'),)
+    supports_title = True
+    default_title = '新消息'
+    success = ('code', 200)
 
-    def _signature(self):
-        pass
-
-    def seturl(self, url):
-        self.url = url
-
-    def _geturl(self):
-        """
-        生成请求的 URL
-        """
-        return f'{self.url}/push'
-
-    def send(self, message, title=''):
-        """
-        发送通知
-        :param message: 消息内容
-        """
-        req_url = self._geturl()
-
-        headers = {
-            'content-type': 'application/json',
-        }
-        req = Fetch()
-        req.update_headers(headers)
-
-        data = {
-            'title': '新消息' if title == '' else title,
+    def build_body(self, message, title, format, options):
+        return {
+            'title': title,
             'body': message,
             'device_key': self.token,
         }
-        data = json.dumps(data, indent=4)
-        req.post(req_url, data=data.encode('utf-8'))
-        return req.response
