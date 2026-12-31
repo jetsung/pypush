@@ -1,18 +1,56 @@
+# 提交前预处理（prek：Rust 重写的 pre-commit，原生 TOML 配置，也兼容 .pre-commit-config.yaml）。
+#
+# 用法：
+#   prek install                      # 按 default_install_hook_types 写入 .git/hooks/
+#   prek run --all-files              # 全量跑一遍（默认只跑 pre-commit 阶段的钩子）
+#   prek run skill-validate --all-files                   # 单独跑某个钩子
+#   prek uninstall                    # 移除钩子
+#:schema https://www.schemastore.org/prek.json
+
+minimum_prek_version = "0.5.0"
+
+# 提交前只跑快检查；重量级校验（agentskills 逐 skill 规范校验）放到推送前。
+default_install_hook_types = ["pre-commit", "pre-push"]
+
+# 本仓库为纯 Markdown/Python/TOML 的 skills 集合，无构建产物；.gitignore 命中的
+# 文件 prek 会自动跳过，无需额外 exclude。
+
+# 1) 文件卫生：prek 的内置实现，离线可用、不需要额外环境。
+[[repos]]
+repo = "builtin"
+hooks = [
+    { id = "trailing-whitespace" },
+    { id = "end-of-file-fixer" },
+    { id = "mixed-line-ending", args = ["--fix=lf"] },
+    { id = "check-yaml" },
+    { id = "check-toml" },
+    { id = "check-json" },
+    { id = "check-merge-conflict" },
+    { id = "check-added-large-files" },
+]
+
+# 2) 原有 .pre-commit-config.yaml 中的钩子
 [[repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "v0.8.3"
+# Ruff version.
+rev = "v0.11.6"
 hooks = [
-  { id = "ruff" },
-  { id = "ruff-format" },
+    # Run the linter.
+    { id = "ruff" },
+    # Run the formatter.
+    { id = "ruff-format" },
 ]
 
 [[repos]]
 repo = "https://github.com/pre-commit/pre-commit-hooks"
 rev = "v5.0.0"
 hooks = [
-  { id = "check-merge-conflict" },
-  { id = "debug-statements" },
-  { id = "fix-byte-order-marker" },
-  { id = "trailing-whitespace" },
-  { id = "end-of-file-fixer" },
+    { id = "check-merge-conflict" },
+    { id = "debug-statements" },
+    { id = "fix-byte-order-marker" },
+    { id = "trailing-whitespace" },
+    { id = "end-of-file-fixer" },
 ]
+
+[ci]
+autoupdate_schedule = "monthly"
