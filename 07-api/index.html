@@ -869,7 +869,7 @@
 <h1 id="api">API 参考<a class="headerlink" href="#api" title="Permanent link">&para;</a></h1>
 <p><code>ipush</code> 包顶层导出的全部对象。行为细节见<a href="../03-interface/">统一接口</a>与<a href="../06-factory/">工厂与第三方平台接入</a>。</p>
 <h2 id="_1">平台类<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>22 个内置平台类，均可从 <code>ipush</code> 顶层导入。构造方式一致：只接受关键字参数，凭据按平台声明命名。</p>
+<p>23 个内置平台类，均可从 <code>ipush</code> 顶层导入。构造方式一致：只接受关键字参数，凭据按平台声明命名。</p>
 <table>
 <thead>
 <tr>
@@ -969,6 +969,14 @@
 <td style="text-align: left;"><code>text</code>、<code>markdown</code></td>
 <td style="text-align: left;">支持</td>
 <td style="text-align: left;">默认标题为空；声明了发送选项，见<a href="../04-providers/">推送平台</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PushMe</code></td>
+<td style="text-align: left;"><code>pushme</code></td>
+<td style="text-align: left;"><code>push_key?</code>、<code>temp_key?</code></td>
+<td style="text-align: left;"><code>text</code>、<code>markdown</code>、<code>html</code>、<code>url</code></td>
+<td style="text-align: left;">支持</td>
+<td style="text-align: left;">PushMe 安卓 App 推送；<code>push_key</code> 与 <code>temp_key</code> 至少提供其一，支持自建服务器；声明了发送选项，见<a href="../04-providers/">推送平台</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>PushPlus</code></td>
