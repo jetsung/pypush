@@ -19,6 +19,7 @@ from ipush import list_providers
 from ipush import Matrix
 from ipush import Notify
 from ipush import Ntfy
+from ipush import PushMe
 from ipush import PushPlus
 from ipush import SCMax
 from ipush import Showdoc
@@ -55,6 +56,9 @@ HOOK = 'https://example.com/hook'
 # SCMax 的地址由 SendKey 推导 (测试使用假 SendKey)
 SCMAX_CONFIG = {'sendkey': 'scx-13132-abcdefghijklmnopqrstuvwx'}
 
+# PushMe 的 push_key (测试使用假值)
+PUSHME_CONFIG = {'push_key': 'PMtest1234'}
+
 BUILTIN_PROVIDERS = [
     ('alertzy', Alertzy, {'token': 'k'}),
     ('bark', Bark, {'token': 'k'}),
@@ -67,6 +71,7 @@ BUILTIN_PROVIDERS = [
     ('matrix', Matrix, MATRIX_CONFIG),
     ('ntfy', Ntfy, {'topic': 'mytopic'}),
     ('notify', Notify, {'token': 'k', 'user_id': 'u'}),
+    ('pushme', PushMe, PUSHME_CONFIG),
     ('pushplus', PushPlus, {'token': 'k'}),
     ('scmax', SCMax, SCMAX_CONFIG),
     ('showdoc', Showdoc, {'token': 'k'}),
@@ -98,6 +103,7 @@ SUCCESS_DECLARATIONS = {
     'alertzy': ('response', 'success'),
     'chanify': None,
     'notify': None,  # Notify 覆盖 is_success，不通过 success 声明
+    'pushme': None,  # PushMe 覆盖 send()，以响应纯文本 success 为准
     'wxpusher': None,  # WxPusher 覆盖 is_success，逐目标判定
     'wxpusher-spt': None,
     'webhook': None,  # Webhook 不声明判据，以 HTTP 2xx 为成功
@@ -117,6 +123,7 @@ SUCCESS_RESPONSES = {
     'matrix': b'{"event_id": "$e1"}',
     'ntfy': b'{"event": "message"}',
     'notify': b'{"notification_id": "n1"}',
+    'pushme': b'success',
     'pushplus': b'{"code": 200}',
     'scmax': b'{"pushid": "401", "message_id": "401"}',
     'showdoc': b'{"error_code": 0}',
@@ -776,6 +783,110 @@ class TestNotify:
         assert 'secret-token' not in patched_transport.requests[0]['data'].decode(
             'utf-8'
         )
+
+
+class TestPushMe:
+    def test_missing_credentials_rejected(self, patched_transport):
+        with pytest.raises(ProviderConfigError):
+            PushMe()
+        assert patched_transport.requests == []
+
+    def test_temp_key_only(self, patched_transport, message):
+        patched_transport.content = SUCCESS_RESPONSES['pushme']
+        result = PushMe(temp_key='tk').send(message, title='提醒')
+
+        assert result.ok
+        fields = parse_qs(patched_transport.requests[0]['data'].decode('utf-8'))
+        assert fields['temp_key'] == ['tk']
+        assert 'push_key' not in fields
+
+    def test_default_url(self, patched_transport, message):
+        patched_transport.content = SUCCESS_RESPONSES['pushme']
+        result = PushMe(**PUSHME_CONFIG).send(message, title='提醒')
+
+        assert result.ok
+        assert patched_transport.requests[0]['url'] == 'https://push.i-i.me/'
+
+    def test_custom_server(self, patched_transport, message):
+        patched_transport.content = SUCCESS_RESPONSES['pushme']
+        notify = PushMe(**PUSHME_CONFIG, base_url='https://push.example.com:3010')
+        result = notify.send(message)
+
+        assert result.ok
+        assert patched_transport.requests[0]['url'] == (
+            'https://push.example.com:3010/'
+        )
+
+    def test_send(self, patched_transport, message):
+        patched_transport.content = SUCCESS_RESPONSES['pushme']
+        result = PushMe(**PUSHME_CONFIG).send(message, title='提醒')
+
+        assert result.ok
+        request = patched_transport.requests[0]
+        assert request['headers']['content-type'] == (
+            'application/x-www-form-urlencoded'
+        )
+        assert parse_qs(request['data'].decode('utf-8')) == {
+            'push_key': ['PMtest1234'],
+            'title': ['提醒'],
+            'content': [message],
+            'type': ['text'],
+        }
+
+    @pytest.mark.parametrize('fmt', ['text', 'markdown', 'html', 'url'])
+    def test_type_mapping(self, patched_transport, message, fmt):
+        patched_transport.content = SUCCESS_RESPONSES['pushme']
+        result = PushMe(**PUSHME_CONFIG).send(message, format=fmt)
+
+        assert result.ok
+        fields = parse_qs(patched_transport.requests[0]['data'].decode('utf-8'))
+        assert fields['type'] == [fmt]
+
+    def test_date_option(self, patched_transport, message):
+        patched_transport.content = SUCCESS_RESPONSES['pushme']
+        result = PushMe(**PUSHME_CONFIG).send(
+            message, title='提醒', date='2026-12-31 12:00:00'
+        )
+
+        assert result.ok
+        fields = parse_qs(patched_transport.requests[0]['data'].decode('utf-8'))
+        assert fields['date'] == ['2026-12-31 12:00:00']
+
+    def test_date_omitted(self, patched_transport, message):
+        patched_transport.content = SUCCESS_RESPONSES['pushme']
+        result = PushMe(**PUSHME_CONFIG).send(message, title='提醒')
+
+        assert result.ok
+        fields = parse_qs(patched_transport.requests[0]['data'].decode('utf-8'))
+        assert 'date' not in fields
+
+    def test_unsupported_format(self, patched_transport, message):
+        with pytest.raises(UnsupportedFormatError):
+            PushMe(**PUSHME_CONFIG).send(message, format='chart')
+        assert patched_transport.requests == []
+
+    def test_success_text(self, patched_transport, message):
+        patched_transport.content = b'success'
+        assert PushMe(**PUSHME_CONFIG).send(message).ok
+
+    def test_success_text_with_trailing_whitespace(self, patched_transport, message):
+        patched_transport.content = b'success\n'
+        assert PushMe(**PUSHME_CONFIG).send(message).ok
+
+    def test_business_failure_on_http_200(self, patched_transport, message):
+        patched_transport.content = 'push_key 无效'.encode()
+        result = PushMe(**PUSHME_CONFIG).send(message)
+
+        assert not result.ok
+        assert 'push_key 无效' in result.error
+
+    def test_http_error(self, patched_transport, message):
+        patched_transport.status_code = 500
+        patched_transport.content = b'Internal Server Error'
+        result = PushMe(**PUSHME_CONFIG).send(message)
+
+        assert not result.ok
+        assert result.status_code == 500
 
 
 class TestPushPlus:

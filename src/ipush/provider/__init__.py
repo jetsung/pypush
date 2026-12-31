@@ -16,6 +16,7 @@ from .juhe import Juhe
 from .matrix import Matrix
 from .notify import Notify
 from .ntfy import Ntfy
+from .pushme import PushMe
 from .pushplus import PushPlus
 from .scmax import SCMax
 from .showdoc import Showdoc
@@ -40,6 +41,7 @@ BUILTIN_PROVIDERS = (
     Matrix,
     Notify,
     Ntfy,
+    PushMe,
     PushPlus,
     SCMax,
     Showdoc,

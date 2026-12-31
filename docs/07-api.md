@@ -4,7 +4,7 @@
 
 ## 平台类
 
-22 个内置平台类，均可从 `ipush` 顶层导入。构造方式一致：只接受关键字参数，凭据按平台声明命名。
+23 个内置平台类，均可从 `ipush` 顶层导入。构造方式一致：只接受关键字参数，凭据按平台声明命名。
 
 | 类 | 注册名 | 凭据（带 `?` 的为可选） | 格式（首项为默认） | 标题 | 说明 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -19,6 +19,7 @@
 | `Matrix` | `matrix` | `token`、`room_id` | `text`、`html` | 不支持 | 经 Matrix 客户端-服务端 API 发送到房间；`base_url` 必填 |
 | `Notify` | `notify` | `token`、`user_id` | `text` | 支持 | |
 | `Ntfy` | `ntfy` | `topic`、`token?`、`username?`、`password?` | `text`、`markdown` | 支持 | 默认标题为空；声明了发送选项，见[推送平台](04-providers.md) |
+| `PushMe` | `pushme` | `push_key?`、`temp_key?` | `text`、`markdown`、`html`、`url` | 支持 | PushMe 安卓 App 推送；`push_key` 与 `temp_key` 至少提供其一，支持自建服务器；声明了发送选项，见[推送平台](04-providers.md) |
 | `PushPlus` | `pushplus` | `token` | `html`、`markdown`、`text`、`json` | 支持 | 默认格式为 `html` |
 | `SCMax` | `scmax` | `sendkey` | `text`、`markdown` | 支持 | Server酱 Max；地址由 SendKey 推导 |
 | `Showdoc` | `showdoc` | `token` | `text` | 支持 | |

@@ -11,7 +11,7 @@ iPush 是一个单包库，分层很薄：平台只描述自己的差异，通�
 | 注册表 | `ipush/_registry.py` | 按名称查找与创建平台：`Pusher`、`push`、`register_provider`、`get_provider`、`list_providers`，以及 entry point 的惰性发现 |
 | 传输 | `ipush/_transport.py` | 与协议解耦的网络 I/O：`RequestsTransport`（HTTP）与 `SmtpTransport`（SMTP），返回与具体库无关的响应快照 |
 | 结果与异常 | `ipush/result.py`、`ipush/errors.py` | `PushResult` 与异常层次 |
-| 内置平台 | `ipush/provider/` | 22 个平台类，以类属性声明与 `build_body` 为主（`Email`、`Matrix`、`Ntfy`、`Webhook`、`WxPusher` 另有少量平台特有的校验与钩子）；`ipush/provider/__init__.py` 集中注册 |
+| 内置平台 | `ipush/provider/` | 23 个平台类，以类属性声明与 `build_body` 为主（`Email`、`Matrix`、`Ntfy`、`Webhook`、`WxPusher` 另有少量平台特有的校验与钩子）；`ipush/provider/__init__.py` 集中注册 |
 | 包入口 | `ipush/__init__.py` | 导出公共 API |
 
 依赖方向是单向的：内置平台 → 协议 → 传输，注册表只认识协议。平台模块不导入 `requests` 或 `smtplib`，

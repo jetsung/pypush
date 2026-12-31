@@ -1,6 +1,6 @@
 # 推送平台
 
-内置 22 个平台：21 个经 HTTP 调用的推送服务，加上 1 个经 SMTP 投递的邮件平台（注册名 `email`，
+内置 23 个平台：22 个经 HTTP 调用的推送服务，加上 1 个经 SMTP 投递的邮件平台（注册名 `email`，
 凭据与用法见[邮件](05-email.md)）。
 全部平台遵循[统一接口](03-interface.md)，用法只在类名、凭据与支持的格式上有所不同。
 本页先汇总差异，再逐个说明接入要点；请求字段仅供排查问题时参考，正常使用无需关心。
@@ -17,6 +17,7 @@
 | `Bark` | `bark` | `token` | |
 | `Chanify` | `chanify` | `token` | |
 | `WeCom` | `wecom` | `token` | |
+| `PushMe` | `pushme` | `push_key` | `temp_key` |
 | `PushPlus` | `pushplus` | `token` | |
 | `SCMax` | `scmax` | `sendkey` | |
 | `Showdoc` | `showdoc` | `token` | |
@@ -43,6 +44,7 @@
 | `Bark` | `text` | 支持 |
 | `Chanify` | `text` | 不支持 |
 | `WeCom` | `text`、`markdown` | 不支持 |
+| `PushMe` | `text`、`markdown`、`html`、`url` | 支持 |
 | `PushPlus` | `html`、`markdown`、`text`、`json` | 支持 |
 | `SCMax` | `text`、`markdown` | 支持 |
 | `Showdoc` | `text` | 支持 |
@@ -71,6 +73,7 @@
 | `Bark` | `https://api.day.app/push` | 请求体 `device_key` | `title`、`body` | `code` 等于 `200` |
 | `Chanify` | `https://api.chanify.net/v1/sender/{token}` | 路径 | `text` | 未声明，HTTP 2xx 即成功 |
 | `WeCom` | `https://qyapi.weixin.qq.com/cgi-bin/webhook/send` | 查询参数 `key` | `msgtype`、`text` 或 `markdown` | `errcode` 等于 `0` |
+| `PushMe` | `https://push.i-i.me/` | 表单字段 `push_key` | `push_key`、`title`、`content`、`type`、`date` | 响应文本为 `success` |
 | `PushPlus` | `https://www.pushplus.plus/send` | 请求体 `token` | `title`、`content`、`template` | `code` 等于 `200` |
 | `SCMax` | `https://<uid>.max.ft07.com/v1/send` | 请求头 `Authorization` | `title`、`desp`、`short`、`tags`、`noip` | `pushid` 非空 |
 | `Showdoc` | `https://push.showdoc.com.cn/server/api/push/{token}` | 路径 | `title`、`content` | `error_code` 等于 `0` |
@@ -99,6 +102,7 @@
 | `Bark` | [bark.day.app](https://bark.day.app/) | [使用文档](https://bark.day.app/)、[常见问题](https://day.app/2021/06/barkfaq/) |
 | `Chanify` | [www.chanify.net](https://www.chanify.net/) | [安装与 HTTP API](https://github.com/chanify/chanify) |
 | `WeCom` | [developer.work.weixin.qq.com](https://developer.work.weixin.qq.com/) | [群机器人消息推送配置说明](https://developer.work.weixin.qq.com/document/path/91770) |
+| `PushMe` | [push.i-i.me](https://push.i-i.me/) | [接口文档](https://push.i-i.me/docs/index)、[使用文档](https://push.i-i.me/docs/guide) |
 | `PushPlus` | [www.pushplus.plus](https://www.pushplus.plus/) | [文档中心](https://www.pushplus.plus/doc/) |
 | `SCMax` | [max.ft07.com](https://max.ft07.com/) | [API 接入总览](https://doc.max.ft07.com/api.md)、[新版推送接口](https://doc.max.ft07.com/api/send.md) |
 | `Showdoc` | [www.showdoc.com.cn](https://www.showdoc.com.cn/) | [消息推送](https://www.showdoc.com.cn/push) |
@@ -117,7 +121,7 @@
 
 邮件平台走标准 SMTP，协议标准见[邮件](05-email.md)。
 
-除 `Alertzy`、`Juhe` 与 `WebhookForm` 使用表单编码外，其余平台均使用 JSON 编码。`Email`、`Matrix` 与 Webhook 三个平台没有默认服务地址，创建时必须提供 `base_url`。所有平台都可以用 `base_url` 把服务地址换成
+除 `Alertzy`、`Juhe`、`PushMe` 与 `WebhookForm` 使用表单编码外，其余平台均使用 JSON 编码。`Email`、`Matrix` 与 Webhook 三个平台没有默认服务地址，创建时必须提供 `base_url`。所有平台都可以用 `base_url` 把服务地址换成
 自建服务或反向代理，并接受 `timeout`、`proxies`、`verify`、`headers` 这几个请求选项。
 
 ## 钉钉群机器人 `Dingtalk`
@@ -676,4 +680,41 @@ notify.send('iPush test', noip=True)
 res = notify.send('iPush test')
 print(res.data)                                  # 服务端返回的 JSON (受理成功时含 pushid)
 print(res.response.headers.get('X-Request-ID'))  # 排障时提供给服务方
+```
+
+## PushMe `PushMe`
+
+- 官方网址：<https://push.i-i.me/>
+- 官方文档：<https://push.i-i.me/docs/index>（接口文档）、<https://push.i-i.me/docs/guide>（使用文档）
+
+PushMe 是一款安卓消息推送 App：无需登录注册、安装即用，通过 HTTP 接口即可向手机推送消息，接口兼容
+企业微信 / 钉钉 / 飞书群机器人的 webhook 格式。
+
+- 凭据：`push_key`（APP 侧边栏 → `push_key` → `获取`，是接收消息的唯一标识）与 `temp_key`（临时密钥，
+  过期自动失效）至少提供其一；使用 `temp_key` 时可不填 `push_key`，两者都缺失时抛出 `ProviderConfigError`。
+- 请求：POST 表单到 `https://push.i-i.me/`，字段为 `push_key`（或 `temp_key`）、`title`（默认标题
+  `新消息`）、`content`（消息正文）与 `type`（消息类型）；可选 `date`（消息时间，`YYYY-mm-dd HH:ii:ss`）。
+- 格式：`text`（默认）、`markdown`、`html`、`url`，映射到接口的 `type` 参数。
+- 成功判据：响应纯文本为 `success`；非 `success` 文本为失败原因，即使 HTTP 状态码为 2xx 也判定为失败，
+  失败原因保留在 `res.error` 中。
+- 自建服务器：以 `base_url` 指定自建服务地址（如 `https://<服务器地址>:3010`），部署见 PushMeServer 文档。
+- 标题语法：主题标记（`[i]`/`[s]`/`[w]`/`[f]`）、通道标记（`[~通道名]`）与分组标记（`[#分组!头像]`）
+  写在 `title` 内，调用方自行拼接，客户端不解析。
+
+```python
+from ipush import PushMe
+
+notify = PushMe(push_key='your_push_key')
+notify.send('iPush test', title='提醒')
+
+# markdown 消息与消息时间
+notify.send('**iPush** markdown test', title='提醒', format='markdown', date='2026-12-31 12:00:00')
+
+# 自建服务器
+custom = PushMe(push_key='your_push_key', base_url='https://192.168.1.100:3010')
+custom.send('iPush test', title='提醒')
+
+res = notify.send('iPush test')
+print(res.ok)     # True (响应文本为 success)
+print(res.error)  # 失败时的原因文本
 ```

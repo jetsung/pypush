@@ -24,6 +24,7 @@ from .provider.juhe import Juhe
 from .provider.matrix import Matrix
 from .provider.notify import Notify
 from .provider.ntfy import Ntfy
+from .provider.pushme import PushMe
 from .provider.pushplus import PushPlus
 from .provider.scmax import SCMax
 from .provider.showdoc import Showdoc
@@ -54,6 +55,7 @@ __all__ = [
     'Provider',
     'ProviderConfigError',
     'PushError',
+    'PushMe',
     'PushPlus',
     'PushResult',
     'Pusher',

@@ -1,7 +1,7 @@
 # iPush
 
 向 APP、微信平台、邮箱推送通知。
-遵循统一接口协议接入 **Telegram、钉钉群、飞书群、Lark 群、企业微信、Bark、Chanify、PushPlus、Server酱 Max、Showdoc、息知、WxPusher、Alertzy、ntfy、Matrix、Notify、聚合云推、Email、Webhook**，并支持第三方平台注册。
+遵循统一接口协议接入 **Telegram、钉钉群、飞书群、Lark 群、企业微信、Bark、Chanify、PushPlus、PushMe、Server酱 Max、Showdoc、息知、WxPusher、Alertzy、ntfy、Matrix、Notify、聚合云推、Email、Webhook**，并支持第三方平台注册。
 
 <a href="https://pypi.org/project/ipush" target="_blank">
     <img src="https://img.shields.io/pypi/v/ipush.svg" alt="Package version">
@@ -151,6 +151,7 @@ notify.send('<b>iPush</b> test', title='标题', format='html')
 | ✔        | **WxPusher**         | [https://wxpusher.zjiecode.com/](https://wxpusher.zjiecode.com/docs/)                                            | 微信推送；个人脚本可用极简推送 `WxPusherSpt`，无需创建应用与订阅                 |
 | ✔        | **聚合云推**         | [https://tui.juhe.cn/](https://tui.juhe.cn/docs)                                                                 | 聚合推送。支持 `邮箱`、`微信公众号`、`钉钉机器人`、`WebHook`、`企业微信`、`Bark` |
 | ✔        | **Server酱 Max**     | [https://max.ft07.com/](https://doc.max.ft07.com/api/)                                                           | 新一代独立 App 推送：SendKey 格式 `scx-<uid>-…`，注册名 `scmax`                  |
+| ✔        | **PushMe**           | [https://push.i-i.me/](https://push.i-i.me/docs/index)                                                           | 安卓 App 推送，无需登录注册；支持自建服务器，注册名 `pushme`                      |
 
 | 状态     | **国外**平台 | 官网                                                                              | 备注                                                                                                                                                 |
 | :------- | :----------- | :-------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------- |

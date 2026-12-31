@@ -68,7 +68,7 @@ from ipush import list_providers
 
 print(list_providers())
 # ['alertzy', 'bark', 'chanify', 'dingtalk', 'email', 'feishu', 'juhe', 'lark',
-#  'matrix', 'notify', 'ntfy', 'pushplus', 'scmax', 'showdoc', 'telegram',
+#  'matrix', 'notify', 'ntfy', 'pushme', 'pushplus', 'scmax', 'showdoc', 'telegram',
 #  'webhook', 'webhook-form', 'webhook-get', 'wecom', 'wxpusher', 'wxpusher-spt',
 #  'xizhi']
 ```

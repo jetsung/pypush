@@ -2,7 +2,7 @@
 
 iPush 是一个 Python 推送通知库：用同一套接口向 APP、即时通讯群机器人和邮箱发送消息。
 内置 Telegram、钉钉群、飞书群、Lark 群、企业微信群、Bark、Chanify、PushPlus、
-Showdoc、息知、WxPusher、Alertzy、ntfy、Matrix、Notify、聚合云推、Webhook 与 Email 共 22 个平台，并支持接入第三方平台。
+PushMe、Showdoc、息知、WxPusher、Alertzy、ntfy、Matrix、Notify、聚合云推、Webhook 与 Email 共 23 个平台，并支持接入第三方平台。
 
 ```python
 from ipush import Dingtalk
@@ -30,7 +30,7 @@ print(res.ok)  # True
 
 | 分类 | 平台 |
 | :--- | :--- |
-| 国内 | 钉钉群机器人、飞书群机器人、Lark 群机器人、企业微信群机器人、PushPlus、Server酱 Max、Showdoc、息知、WxPusher、聚合云推 |
+| 国内 | 钉钉群机器人、飞书群机器人、Lark 群机器人、企业微信群机器人、PushPlus、PushMe、Server酱 Max、Showdoc、息知、WxPusher、聚合云推 |
 | 国外 | Telegram、Bark、Chanify、Alertzy、ntfy、Matrix、Notify |
 | 通用 | Webhook（HTTP）、Email（SMTP） |
 
